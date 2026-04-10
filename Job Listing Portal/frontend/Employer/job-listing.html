@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>My Job Listings — Employer</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="job-listing.css" />
+</head>
+
+<body>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- EMPLOYER SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">
+        <img src="logo.png" alt="TalentWay">
+      </div>
+      <div class="sidebar-brand-text">
+        <h2>TalentWay</h2>
+        <p>Your Job Portal</p>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="user-card">
+        <div class="user-avatar-sidebar">E</div>
+        <span id="userEmailSidebar">employer@email.com</span>
+      </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <a href="employer-profile.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="profile.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </a>
+
+      <a href="job-listing.html" class="sidebar-nav-item active">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Jobs</span>
+      </a>
+
+      <a href="applicants.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Applicants</span>
+      </a>
+    </nav>
+
+    <!-- User -->
+    <div class="sidebar-bottom-actions">
+
+      <div class="settings-theme-row" style="margin: auto;">
+        <a href="settings.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+
+    </div>
+
+
+  </aside>
+
+  <!-- Mobile Toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+
+  <main class="main-content">
+
+    <div class="page">
+
+      <h1 style="color: rgba(0, 0, 0, 0.8);">My Job Listings</h1>
+      <button class="btn-create" onclick="goToCreate()">
+        <i class="fas fa-plus"></i> Create Listing
+      </button>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Job Title</th>
+            <th>Location</th>
+            <th>Type</th>
+            <th>Experience Level</th>
+            <th>Status</th>
+            <th>Posted On</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="jobsTable">
+          <tr>
+            <td colspan="5" style="opacity:.7">No jobs posted yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+  </main>
+
+  <script>
+    function goToCreate() {
+      window.location.href = "create-listing.html";
+    }
+
+    async function loadJobs() {
+      try {
+        // ✅ 1. Get logged-in employer id
+        const employerId = sessionStorage.getItem("userId");
+
+        // ✅ 2. If not logged in, redirect
+        if (!employerId) {
+          window.location.href = "/Registeration/login.html";
+          return;
+        }
+
+        // ✅ 3. Fetch ONLY this employer’s jobs
+        const res = await fetch(
+          `http://localhost:5000/users/company/jobfetch?employerId=${employerId}`
+        );
+
+        const data = await res.json();
+
+        const tbody = document.getElementById("jobsTable");
+        tbody.innerHTML = "";
+
+        if (!data.jobs || data.jobs.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6">No jobs posted yet.</td></tr>`;
+          return;
+        }
+
+        data.jobs.forEach(job => {
+          tbody.innerHTML += `
+          <tr>
+            <td>${job.title}</td>
+            <td>${job.location}</td>
+            <td>${job.type}</td>
+            <td>${job.experience}</td>
+            <td>Active</td>
+            <td>${new Date(job.createdAt).toLocaleDateString()}</td>
+            <td class="actions">
+              <button class="action-btn edit-btn" onclick="editJob('${job._id}')">
+                <i class="fas fa-pen"></i> Edit
+              </button>
+
+              <button class="action-btn delete-btn" onclick="deleteJob('${job._id}')">
+                <i class="fas fa-trash"></i> Delete
+              </button>
+            </td>
+          </tr>
+        `;
+        });
+
+      } catch (err) {
+        console.error("LOAD JOBS ERROR:", err);
+      }
+    }
+
+    async function deleteJob(id) {
+      const employerId = sessionStorage.getItem("userId");
+
+      if (!confirm("Delete this job?")) return;
+
+      await fetch(
+        `http://localhost:5000/users/company/jobdelete/${id}?employerId=${employerId}`,
+        { method: "DELETE" }
+      );
+
+      loadJobs();
+    }
+
+    function editJob(jobId) {
+      if (!jobId) {
+        alert("Invalid job id");
+        return;
+      }
+
+      window.location.href = `edit-job.html?jobId=${jobId}`;
+    }
+
+
+    loadJobs();
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const email = sessionStorage.getItem("userEmail");
+      const emailEl = document.getElementById("userEmailSidebar");
+
+      if (email && emailEl) {
+        emailEl.textContent = email;
+      }
+    });
+
+    function doLogout() {
+      sessionStorage.clear();
+      window.location.href = "/Registeration/login.html";
+    }
+  </script>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    function setTheme(theme) {
+      if (theme === "dark") {
+        document.body.classList.add("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      } else {
+        document.body.classList.remove("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      }
+      localStorage.setItem("theme", theme);
+    }
+
+    const saved = localStorage.getItem("theme") || "light";
+    setTheme(saved);
+
+    toggleBtn?.addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark-theme");
+      setTheme(isDark ? "light" : "dark");
+    });
+  </script>
+
+</body>
+
+</html>

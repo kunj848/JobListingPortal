@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard • TalentWay</title>
+
+  <!-- Font & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <link rel="stylesheet" href="JSDashboard.css">
+</head>
+
+<body>
+  <script>
+    (function () {
+      const userId = sessionStorage.getItem("userId");
+      const role = sessionStorage.getItem("userRole");
+
+      // Not logged in → go to login
+      if (!userId) {
+        window.location.href = "/Registeration/login.html";
+        return;
+      }
+
+      // Logged in but not jobseeker → block access
+      if (role !== "jobseeker") {
+        window.location.href = "/Registeration/login.html";
+        return;
+      }
+    })();
+  </script>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar (same as jobs.html) -->
+  <!-- JOBSEEKER SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="help_div">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <img src="logo.png" alt="TalentWay">
+        </div>
+        <div class="sidebar-brand-text">
+          <h2>TalentWay</h2>
+          <p>Your Job Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-card">
+          <div class="user-avatar-sidebar">U</div>
+          <span id="userEmailSidebar">user@example.com</span>
+        </div>
+      </div>
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <a href="JSDashboard.html" class="sidebar-nav-item active">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="jobs.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Find Jobs</span>
+        </a>
+
+        <a href="applications.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Applications</span>
+        </a>
+
+        <a href="profile.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-user"></i>
+          <span>Profile</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- Brand -->
+    <div class="sidebar-bottom-actions">
+
+      <div class="settings-theme-row" style="margin: auto;">
+        <a href="settings.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+
+    </div>
+  </aside>
+
+
+
+  <!-- Mobile Toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Header -->
+      <div class="page-header">
+        <h1>Dashboard</h1>
+        <p id="welcomeText">Welcome</p>
+      </div>
+
+      <!-- Cards (exactly like your drawing) -->
+      <div class="dashboard-cards">
+
+        <div class="dash-card">
+          <p class="dash-title">Applied Jobs</p>
+          <p class="dash-value" id="appliedJobsCount">0</p>
+        </div>
+
+        <div class="dash-card">
+          <p class="dash-title">Impressions</p>
+          <p class="dash-value" id="impressionsCount">0</p>
+        </div>
+
+        <div class="dash-card">
+          <p class="dash-title">System Health</p>
+          <p class="dash-status" id="systemHealth">Checking...</p>
+        </div>
+
+      </div>
+
+
+    </div>
+  </main>
+
+  <!-- Sidebar Toggle JS -->
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const toggle = document.getElementById("sidebarToggle");
+    const overlay = document.getElementById("overlay");
+
+    toggle.onclick = () => {
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+    };
+
+    overlay.onclick = () => {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+    };
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const email = sessionStorage.getItem("userEmail");
+      const emailEl = document.getElementById("userEmailSidebar");
+
+      if (email && emailEl) {
+        emailEl.textContent = email;
+      }
+    });
+
+    function doLogout() {
+      sessionStorage.clear();
+
+      // 🔒 Prevent back button from reopening dashboard
+      window.history.replaceState(null, null, "/Registeration/login.html");
+
+      // Redirect to login
+      window.location.href = "/Registeration/login.html";
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      const email = sessionStorage.getItem("userEmail");
+      const welcome = document.getElementById("welcomeText");
+
+      if (email && welcome) {
+        welcome.textContent = `Welcome, ${email.split("@")[0]}`;
+      }
+    });
+
+  </script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      const userId = sessionStorage.getItem("userId");
+
+      /* ---------------- APPLIED JOBS COUNT ---------------- */
+      try {
+        const res = await fetch(
+          `http://localhost:5000/users/applications/my/${userId}`
+        );
+
+        if (!res.ok) throw new Error("Failed to fetch applications");
+
+        const data = await res.json();
+        const activeApps = data.applications.filter(
+          app => app.status !== "Withdrawn"
+        );
+
+        document.getElementById("appliedJobsCount").textContent = activeApps.length;
+
+
+      } catch (err) {
+        console.error("Applied jobs error:", err);
+        document.getElementById("appliedJobsCount").textContent = "—";
+      }
+
+      /* ---------------- IMPRESSIONS COUNT ---------------- */
+      try {
+        const res = await fetch("http://localhost:5000/users/jobs");
+
+        if (!res.ok) throw new Error("Failed to fetch jobs");
+
+        const jobs = await res.json();
+        document.getElementById("impressionsCount").textContent =
+          Array.isArray(jobs) ? jobs.length : 0;
+
+      } catch (err) {
+        console.error("Impressions error:", err);
+        document.getElementById("impressionsCount").textContent = "—";
+      }
+
+      /* ---------------- SYSTEM HEALTH ---------------- */
+      try {
+        const res = await fetch("http://localhost:5000/health");
+
+        if (!res.ok) throw new Error("Server offline");
+
+        const health = await res.json();
+
+        if (health.success) {
+          document.getElementById("systemHealth").textContent = "Online";
+          document.getElementById("systemHealth").style.color = "#000000";
+        } else {
+          throw new Error("Unhealthy");
+        }
+
+      } catch (err) {
+        console.error("Health check failed:", err);
+        document.getElementById("systemHealth").textContent = "Offline";
+        document.getElementById("systemHealth").style.color = "#dc2626";
+      }
+    });
+  </script>
+
+
+
+  <!-- DASHBOARD-ONLY CSS -->
+  <style>
+    .dashboard-cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+
+    .dash-card {
+      /* background: #ffffff; */
+      border-radius: 16px;
+      padding: 28px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.10);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .dash-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0, 0, 0, 0.14);
+    }
+
+
+    .dash-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #5b6472;
+      margin-bottom: 12px;
+    }
+
+    .dash-value {
+      font-size: 36px;
+      font-weight: 800;
+      color: #2563eb;
+    }
+
+    .dash-status {
+      font-size: 20px;
+      font-weight: 700;
+      color: #00ff5e;
+    }
+  </style>
+
+  <script>
+        const toggleBtn = document.getElementById("themeToggle");
+
+        function setTheme(theme) {
+            if (theme === "dark") {
+                document.body.classList.add("dark-theme");
+                toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                document.body.classList.remove("dark-theme");
+                toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+            localStorage.setItem("theme", theme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem("theme") || "light";
+        setTheme(savedTheme);
+
+        toggleBtn.addEventListener("click", () => {
+            const isDark = document.body.classList.contains("dark-theme");
+            setTheme(isDark ? "light" : "dark");
+        });
+    </script>
+
+</body>
+
+</html>

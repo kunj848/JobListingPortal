@@ -1,0 +1,319 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Employer Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- SHARED NAVBAR CSS (same as job listing & company directory) -->
+  <link rel="stylesheet" href="job-listing.css" />
+
+  <!-- PAGE CSS -->
+  <style>
+    body {
+      font-family: Inter, sans-serif;
+      /* background: #f6f8ff; */
+    }
+
+    .main-content {
+      margin-left: 280px;
+      padding: 40px;
+
+    }
+
+
+    h1 {
+      font-size: 26px;
+      font-weight: 800;
+      margin-bottom: 30px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .stat-card {
+      /* background: #fff; */
+      border-radius: 16px;
+      padding: 22px;
+      position: relative;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    }
+
+    .stat-label {
+      font-size: 13px;
+      color: #6b7280;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: 30px;
+      font-weight: 800;
+      margin-top: 10px;
+      /* color: #0b1220; */
+    }
+
+    .stat-icon {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: rgba(37, 99, 235, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #2563eb;
+      font-size: 18px;
+    }
+
+    @media (max-width: 1000px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .main-content {
+        margin-left: 0;
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR (same structure as other pages) -->
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- EMPLOYER SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">
+        <img src="logo.png" alt="TalentWay">
+      </div>
+      <div class="sidebar-brand-text">
+        <h2>TalentWay</h2>
+        <p>Your Job Portal</p>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="user-card">
+        <div class="user-avatar-sidebar">E</div>
+        <span id="userEmailSidebar">employer@email.com</span>
+      </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <a href="employer-profile.html" class="sidebar-nav-item active">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="profile.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </a>
+
+      <a href="job-listing.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Jobs</span>
+      </a>
+
+      <a href="applicants.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Applicants</span>
+      </a>
+    </nav>
+
+    <!-- User -->
+    <div class="sidebar-bottom-actions">
+
+      <div class="settings-theme-row" style="margin: auto;">
+        <a href="settings.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+
+    </div>
+
+
+  </aside>
+
+  <!-- Mobile Toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <h1>Employer Dashboard</h1>
+
+    <div class="stats-grid">
+
+      <div class="stat-card">
+        <div class="stat-label">System Health</div>
+        <div class="stat-value" id="systemHealth">Online</div>
+        <div class="stat-icon"><i class="fas fa-server"></i></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Impressions</div>
+        <div class="stat-value" id="impressionsCount">0</div>
+        <div class="stat-icon"><i class="fas fa-building"></i></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Jobs Posted</div>
+        <div class="stat-value" id="jobCount">0</div>
+        <div class="stat-icon"><i class="fas fa-briefcase"></i></div>
+      </div>
+
+      <div class="stat-card">
+        <div class="stat-label">Total Applications</div>
+        <div class="stat-value" id="applicationCount">0</div>
+        <div class="stat-icon"><i class="fas fa-users"></i></div>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function doLogout() {
+      sessionStorage.clear();
+      window.location.href = "/Registeration/login.html";
+    }
+
+    async function loadStats() {
+      try {
+        const employerId = sessionStorage.getItem("userId");
+
+        if (!employerId) {
+          window.location.href = "/Registeration/login.html";
+          return;
+        }
+
+        // System Health
+        const health = await fetch("http://localhost:5000/health");
+        document.getElementById("systemHealth").innerText =
+          health.ok ? "Online" : "Offline";
+
+        // 🚧 Not implemented yet
+        // ✅ Jobs count
+        const jobs = await fetch(
+          `http://localhost:5000/users/company/jobcount?employerId=${employerId}`
+        );
+
+        // ✅ IMPRESSIONS
+        const impressions = await fetch(
+          `http://localhost:5000/users/company/impressions?employerId=${employerId}`
+        );
+
+        if (impressions.ok) {
+          const i = await impressions.json();
+          document.getElementById("impressionsCount").innerText = i.count || 0;
+        }
+
+        if (jobs.ok) {
+          const j = await jobs.json();
+          document.getElementById("jobCount").innerText = j.count || 0;
+        }
+
+        // ✅ TOTAL APPLICATION COUNT
+        const apps = await fetch(
+          `http://localhost:5000/users/applications/count?employerId=${employerId}`
+        );
+
+        if (apps.ok) {
+          const a = await apps.json();
+          document.getElementById("applicationCount").innerText = a.count || 0;
+        }
+
+
+
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    loadStats();
+  </script>
+  <script>
+    const sidebar = document.getElementById("sidebar");
+    const toggle = document.getElementById("sidebarToggle");
+    const overlay = document.getElementById("overlay");
+
+    toggle.onclick = () => {
+      sidebar.classList.toggle("active");
+      overlay.classList.toggle("active");
+    };
+
+    overlay.onclick = () => {
+      sidebar.classList.remove("active");
+      overlay.classList.remove("active");
+    };
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const email = sessionStorage.getItem("userEmail");
+      const emailEl = document.getElementById("userEmailSidebar");
+
+      if (email && emailEl) {
+        emailEl.textContent = email;
+      }
+    });
+  </script>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    function setTheme(theme) {
+      if (theme === "dark") {
+        document.body.classList.add("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      } else {
+        document.body.classList.remove("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      }
+      localStorage.setItem("theme", theme);
+    }
+
+    const saved = localStorage.getItem("theme") || "light";
+    setTheme(saved);
+
+    toggleBtn?.addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark-theme");
+      setTheme(isDark ? "light" : "dark");
+    });
+  </script>
+
+</body>
+
+</html>

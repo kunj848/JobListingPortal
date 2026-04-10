@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Applicants — TalentWay</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="job-listing.css">
+
+</head>
+
+<body>
+
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- EMPLOYER SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">
+        <img src="logo.png" alt="TalentWay">
+      </div>
+      <div class="sidebar-brand-text">
+        <h2>TalentWay</h2>
+        <p>Your Job Portal</p>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="user-card">
+        <div class="user-avatar-sidebar">E</div>
+        <span id="userEmailSidebar">employer@email.com</span>
+      </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <a href="employer-profile.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="profile.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </a>
+
+      <a href="job-listing.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Jobs</span>
+      </a>
+
+      <a href="applicants.html" class="sidebar-nav-item active">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Applicants</span>
+      </a>
+    </nav>
+
+    <!-- User -->
+    <div class="sidebar-bottom-actions">
+
+      <div class="settings-theme-row" style="margin: auto;">
+        <a href="settings.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+
+    </div>
+  </aside>
+
+  <button class="sidebar-toggle" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <div class="page">
+      <h1 style="color: rgba(0, 0, 0, 0.8);">Applicants</h1>
+    </div>
+
+    <div class="card">
+
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Job</th>
+            <th>Status</th>
+            <th>Resume</th>
+            <th class="actions">Actions</th>
+          </tr>
+        </thead>
+
+        <tbody id="applicantsBody">
+          <!-- Filled by JS -->
+        </tbody>
+
+      </table>
+
+    </div>
+
+  </main>
+
+  <script>
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+      const email = sessionStorage.getItem("userEmail");
+      if (email) document.getElementById("userEmailSidebar").textContent = email;
+
+      loadApplicants();
+
+    });
+
+    async function loadApplicants() {
+
+      try {
+
+        const employerId = sessionStorage.getItem("userId");
+
+        const res = await fetch(`http://localhost:5000/users/applications/employer/${employerId}`);
+
+        const data = await res.json();
+
+        const body = document.getElementById("applicantsBody");
+        body.innerHTML = "";
+
+        data.forEach(app => {
+
+          body.innerHTML += `
+<tr>
+<td>${app.applicantName || "-"}</td>
+<td>${app.applicantEmail || "-"}</td>
+<td>${app.jobTitle || "-"}</td>
+<td>${app.status}</td>
+<td>
+${app.resumeUrl
+              ? `<button class="action-btn edit-btn" onclick="openResume('${app.resumeUrl}')">
+<i class="fa fa-file-pdf"></i> Resume
+</button>`
+              : "-"}
+</td>
+<td class="actions">
+
+<button class="action-btn edit-btn" onclick="viewApplicant('${app._id}')">
+<i class="fa fa-eye"></i>
+View
+</button>
+
+<button class="action-btn delete-btn" onclick="rejectApplicant('${app._id}')">
+<i class="fa fa-xmark"></i>
+Reject
+</button>
+
+</td>
+</tr>
+`;
+
+        });
+
+      } catch (err) {
+        console.error(err);
+        alert("Failed to load applicants");
+      }
+
+    }
+
+    function viewApplicant(id) {
+      window.open(`applicant-view.html?id=${id}`, "_blank");
+    }
+
+
+
+    async function rejectApplicant(id) {
+
+      if (!confirm("Reject this applicant?")) return;
+
+      await fetch(`http://localhost:5000/users/applications/status/${id}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ status: "Rejected" })
+      });
+
+      loadApplicants();
+    }
+
+
+    function openResume(url) {
+      if (!url) return alert("Resume not available");
+      window.open(`http://localhost:5000${url}`, "_blank");
+    }
+
+
+    function doLogout() {
+      sessionStorage.clear();
+      window.location.href = "/Registeration/login.html";
+    }
+
+  </script>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    function setTheme(theme) {
+      if (theme === "dark") {
+        document.body.classList.add("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      } else {
+        document.body.classList.remove("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      }
+      localStorage.setItem("theme", theme);
+    }
+
+    const saved = localStorage.getItem("theme") || "light";
+    setTheme(saved);
+
+    toggleBtn?.addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark-theme");
+      setTheme(isDark ? "light" : "dark");
+    });
+  </script>
+
+
+</body>
+
+</html>

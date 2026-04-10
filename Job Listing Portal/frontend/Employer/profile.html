@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Add Company — Employer</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+  <!-- Reuse existing CSS -->
+  <link rel="stylesheet" href="job-listing.css">
+
+  <style>
+    /* Page-specific tweaks */
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .page-head h1 {
+      font-size: 22px;
+      font-weight: 900;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SIDEBAR (same as job listing / employer profile) -->
+  <!-- Overlay -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- EMPLOYER SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <!-- Brand -->
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">
+        <img src="logo.png" alt="TalentWay">
+      </div>
+      <div class="sidebar-brand-text">
+        <h2>TalentWay</h2>
+        <p>Your Job Portal</p>
+      </div>
+    </div>
+
+    <div class="sidebar-bottom">
+      <div class="user-card">
+        <div class="user-avatar-sidebar">E</div>
+        <span id="userEmailSidebar">employer@email.com</span>
+      </div>
+    </div>
+    <!-- Navigation -->
+    <nav class="sidebar-nav">
+      <a href="employer-profile.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-house"></i>
+        <span>Dashboard</span>
+      </a>
+
+      <a href="profile.html" class="sidebar-nav-item active">
+        <i class="fa-solid fa-user"></i>
+        <span>Profile</span>
+      </a>
+
+      <a href="job-listing.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-briefcase"></i>
+        <span>Jobs</span>
+      </a>
+
+      <a href="applicants.html" class="sidebar-nav-item">
+        <i class="fa-solid fa-file-lines"></i>
+        <span>Applicants</span>
+      </a>
+    </nav>
+
+    <!-- User -->
+    <div class="sidebar-bottom-actions">
+
+      <div class="settings-theme-row" style="margin: auto;">
+        <a href="settings.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+
+    </div>
+  </aside>
+
+  <!-- Mobile Toggle -->
+  <button class="sidebar-toggle" id="sidebarToggle">
+    <i class="fas fa-bars"></i>
+  </button>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <div class="page">
+      <h1></h1>
+    </div>
+
+    <!-- ADD COMPANY FORM -->
+    <section class="section-card">
+      <div class="section-head">
+        <h2 style="color: rgba(0, 0, 0, 0.8);">Company Profile</h2>
+      </div>
+
+      <div class="form-grid">
+        <div style="margin-top: 20px;">
+          <label>Company Name</label>
+          <input id="companyName" placeholder="e.g. ZenByte Studio" />
+        </div>
+
+        <div style="margin-top: 20px;">
+          <label>Industry</label>
+          <input id="industry" placeholder="e.g. SaaS" />
+        </div>
+
+        <div>
+          <label>Company Size</label>
+          <select id="companySize">
+            <option value="">Select</option>
+            <option>1–10</option>
+            <option>11–50</option>
+            <option>51–200</option>
+            <option>201–500</option>
+            <option>500+</option>
+          </select>
+        </div>
+
+        <div>
+          <label>Location</label>
+          <input type="text" id="location" placeholder="e.g. Mumbai, IN">
+        </div>
+
+        <div>
+          <label>Website</label>
+          <input id="website" placeholder="https://company.com" />
+        </div>
+
+        <div>
+          <label>Founded On</label>
+          <input type="date" id="foundedOn">
+        </div>
+
+        <div>
+          <label>HR Name</label>
+          <input id="hrName" placeholder="e.g. Ananya Joshi" />
+        </div>
+
+        <div>
+          <label>Email</label>
+          <input id="email" placeholder="careers@company.com" />
+        </div>
+
+        <div>
+          <label>Phone Number</label>
+          <input id="phoneNumber" placeholder="+91-90000-10011" />
+        </div>
+
+        <div style="grid-column:1/-1">
+          <label>About</label>
+          <textarea id="about" placeholder="Short company description..."></textarea>
+        </div>
+      </div>
+      <div class="full actions">
+        <div style="display:flex; gap:10px">
+          <button class="form-btn ghost" id="btnClear"><i class="fas fa-eraser"></i>Reset</button>
+          <button class="form-btn btn-primary" id="btnAdd"><i class="fas fa-file-lines"></i>Save</button>
+        </div>
+      </div>
+
+      <p class="help" id="formHint" style="margin-top: 20px;">All fields are required.</p>
+    </section>
+
+  </main>
+
+  <script>
+
+    let companyId = null;
+    let originalData = null;
+    let locationInput;
+
+    const foundedOn = document.getElementById("foundedOn");
+    const employerId = sessionStorage.getItem("userId");
+
+    if (!employerId) {
+      window.location.href = "/Registeration/login.html";
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+
+      locationInput = document.getElementById("location");
+      const email = sessionStorage.getItem("userEmail");
+      userEmailSidebar.textContent = email;
+
+      const employerId = sessionStorage.getItem("userId");
+
+      const res = await fetch(`http://localhost:5000/users/company/fetch?employerId=${employerId}`);
+      const data = await res.json();
+
+      console.log("FETCHED COMPANY:", data);
+
+      const company = data.company || (data.companies && data.companies[0]);
+
+      if (company) {
+        companyId = company._id;
+
+        fillForm(company);
+
+        originalData = JSON.stringify(getPayload());
+
+        document.getElementById("btnAdd").innerText = "Save Changes";
+        document.getElementById("btnAdd").disabled = true;
+
+        document.getElementById("btnClear").innerText = "Cancel";
+      }
+
+    });
+
+
+    document.getElementById("btnAdd").addEventListener("click", addCompany);
+
+    async function addCompany(e) {
+
+      if (companyId) {
+        await fetch(`http://localhost:5000/users/company/update/${companyId}`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(getPayload())
+        });
+
+        alert("Profile Updated");
+        location.reload();
+        return;
+      }
+
+      e.preventDefault();
+
+      // ✅ ALWAYS from sessionStorage (OTP login)
+      const employerId = sessionStorage.getItem("userId");
+
+      if (!employerId) {
+        alert("Session expired. Please login again.");
+        window.location.href = "/Registeration/login.html";
+        return;
+      }
+
+      const payload = {
+        employerId,
+        companyName: document.getElementById("companyName").value.trim(),
+        industry: document.getElementById("industry").value.trim(),
+        companySize: document.getElementById("companySize").value,
+        location: document.getElementById("location").value.trim(),
+        website: document.getElementById("website").value.trim(),
+        hrName: document.getElementById("hrName").value.trim(),
+        email: document.getElementById("email").value.trim(),
+
+        // ✅ MUST match backend field name
+        phoneNumber: document.getElementById("phoneNumber").value.trim(),
+        about: document.getElementById("about").value.trim(),
+        foundedOn: foundedOn.value
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/users/company/create", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert(data.message || "Failed to add company");
+          return;
+        }
+
+        alert("Company added successfully");
+        location.reload();
+
+      } catch (err) {
+        console.error(err);
+        alert("Server error");
+      }
+    }
+
+    function fillForm(c) {
+
+      console.log("FILLFORM DATA:", c);
+
+      companyName.value = c.companyName || "";
+      industry.value = c.industry || "";
+      companySize.value = c.companySize || "";
+      locationInput.value = c.location || "";
+      website.value = c.website || "";
+      hrName.value = c.hrName || "";
+      email.value = c.email || "";
+      phoneNumber.value = c.phoneNumber || "";
+      about.value = c.about || "";
+      if (c.foundedOn) {
+        foundedOn.value = c.foundedOn.split("T")[0];
+      }
+    }
+
+
+
+    function getPayload() {
+      return {
+        companyName: companyName.value,
+        industry: industry.value,
+        companySize: companySize.value,
+        location: locationInput.value,
+        website: website.value,
+        hrName: hrName.value,
+        email: email.value,
+        phoneNumber: phoneNumber.value,
+        about: about.value,
+        foundedOn: foundedOn.value
+      };
+    }
+
+    document.querySelectorAll("input,textarea,select").forEach(el => {
+      el.addEventListener("input", () => {
+        if (originalData) {
+          btnAdd.disabled = JSON.stringify(getPayload()) === originalData;
+        }
+      });
+    });
+
+    function doLogout() {
+      sessionStorage.clear();
+      window.location.href = "/Registeration/login.html";
+    }
+
+    document.getElementById("btnClear").addEventListener("click", () => {
+
+      if (!originalData) {
+        document.querySelectorAll("input,textarea").forEach(i => i.value = "");
+        return;
+      }
+
+      fillForm(JSON.parse(originalData));
+      btnAdd.disabled = true;
+
+    });
+
+  </script>
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    function setTheme(theme) {
+      if (theme === "dark") {
+        document.body.classList.add("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      } else {
+        document.body.classList.remove("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      }
+      localStorage.setItem("theme", theme);
+    }
+
+    const saved = localStorage.getItem("theme") || "light";
+    setTheme(saved);
+
+    toggleBtn?.addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark-theme");
+      setTheme(isDark ? "light" : "dark");
+    });
+  </script>
+
+</body>
+
+</html>

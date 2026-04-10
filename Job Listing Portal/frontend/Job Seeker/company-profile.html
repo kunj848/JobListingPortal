@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <title>Company Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="JSDashboard.css">
+</head>
+
+<body style="margin: 0; height: 100%; ">
+
+  <script>
+    (function () {
+      const userId = sessionStorage.getItem("userId");
+      const role = sessionStorage.getItem("userRole");
+
+      // Not logged in → go to login
+      if (!userId) {
+        window.location.href = "/Registeration/login.html";
+        return;
+      }
+
+      // Logged in but not jobseeker → block access
+      if (role !== "jobseeker") {
+        window.location.href = "/Registeration/login.html";
+        return;
+      }
+    })();
+  </script>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar (same as jobs.html) -->
+  <!-- JOBSEEKER SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="help_div">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <img src="logo.png" alt="TalentWay">
+        </div>
+        <div class="sidebar-brand-text">
+          <h2>TalentWay</h2>
+          <p>Your Job Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-card">
+          <div class="user-avatar-sidebar">U</div>
+          <span id="userEmailSidebar">user@example.com</span>
+        </div>
+      </div>
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <a href="JSDashboard.html" class="sidebar-nav-item ">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="jobs.html" class="sidebar-nav-item active">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Find Jobs</span>
+        </a>
+
+        <a href="applications.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Applications</span>
+        </a>
+
+        <a href="profile.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-user"></i>
+          <span>Profile</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- Brand -->
+    <div class="sidebar-bottom-actions">
+
+      <div class="settings-theme-row" style="margin: auto;">
+        <a href="settings.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+
+    </div>
+
+
+  </aside>
+
+  <main class="main-content" style="color: #5d6977">
+
+    <div class="section-card-i">
+
+      <h2 id="companyName" style="color: rgba(0, 0, 0, 0.8);"></h2>
+
+      <div style="margin: 10px;">
+        <p style="margin-top: 20px;"><b>Industry:</b> <span id="industry"></span></p>
+        <p style="margin-top: 12px;"><b>Founded:</b> <span id="foundedOn"></span></p>
+        <p style="margin-top: 12px;"><b>Company Size:</b> <span id="companySize"></span></p>
+        <p style="margin-top: 12px;"><b>Location:</b> <span id="location"></span></p>
+        <p style="margin-top: 12px;"><b>Website:</b> <a id="website" target="_blank"></a></p>
+        <p style="margin-top: 12px;"><b>HR:</b> <span id="hrName"></span></p>
+        <p style="margin-top: 12px;"><b>Email:</b> <span id="email"></span></p>
+        <p style="margin-top: 12px;"><b>Phone:</b> <span id="phone"></span></p>
+
+
+
+        <p style="margin-top: 10px;"><b>About Us:</b> <span id="about"></span></p>
+      </div>
+
+    </div>
+
+  </main>
+
+
+  <script>
+
+    const params = new URLSearchParams(window.location.search);
+    const employerId = params.get("employerId");
+
+    if (!employerId) {
+      alert("Invalid company");
+    }
+
+    fetch(`http://localhost:5000/users/company/fetch?employerId=${employerId}`)
+      .then(res => res.json())
+      .then(data => {
+
+        const c = data.company;
+
+        document.getElementById("companyName").innerText = c.companyName;
+        document.getElementById("industry").innerText = c.industry;
+        document.getElementById("companySize").innerText = c.companySize;
+        document.getElementById("location").innerText = c.location;
+        document.getElementById("hrName").innerText = c.hrName;
+        document.getElementById("email").innerText = c.email;
+        document.getElementById("phone").innerText = c.phoneNumber;
+        document.getElementById("about").innerText = c.about;
+
+        document.getElementById("website").innerText = c.website;
+        document.getElementById("website").href = c.website;
+
+        if (c.foundedOn) {
+          document.getElementById("foundedOn").innerText =
+            new Date(c.foundedOn).getFullYear();
+        }
+
+      });
+
+    function doLogout() {
+      sessionStorage.clear();
+      window.location.href = "/Registeration/login.html";
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      const email = sessionStorage.getItem("userEmail");
+      if (email) document.getElementById("userEmailSidebar").textContent = email;
+    });
+
+  </script>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    function setTheme(theme) {
+      if (theme === "dark") {
+        document.body.classList.add("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      } else {
+        document.body.classList.remove("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      }
+      localStorage.setItem("theme", theme);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem("theme") || "light";
+    setTheme(savedTheme);
+
+    toggleBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark-theme");
+      setTheme(isDark ? "light" : "dark");
+    });
+  </script>
+
+</body>
+
+</html>

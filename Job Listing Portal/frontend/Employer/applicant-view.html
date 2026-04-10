@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Applicant Profile</title>
+
+    <link rel="stylesheet" href="job-listing.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .profile-wrapper {
+            max-width: 900px;
+            margin: 40px auto;
+
+
+        }
+
+        .profile-card {
+            max-width: 720px;
+            margin: 30px auto;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .08);
+        }
+
+        .profile-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .profile-grid .full {
+            grid-column: 1/-1;
+        }
+
+        .skill {
+            display: inline-block;
+            /* background: #eef2ff; */
+            box-shadow:0 8px 18px rgba(113, 166, 235, 0.6);
+            color: #2563eb;
+            padding: 6px 10px;
+            border-radius: 8px;
+            margin: 4px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .actions-row {
+            margin-top: 30px;
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <!-- Brand -->
+        <div class="sidebar-brand">
+            <div class="sidebar-logo">
+                <img src="logo.png" alt="TalentWay">
+            </div>
+            <div class="sidebar-brand-text">
+                <h2>TalentWay</h2>
+                <p>Your Job Portal</p>
+            </div>
+        </div>
+
+        <div class="sidebar-bottom">
+            <div class="user-card">
+                <div class="user-avatar-sidebar">E</div>
+                <span id="userEmailSidebar">employer@email.com</span>
+            </div>
+        </div>
+        <!-- Navigation -->
+        <nav class="sidebar-nav">
+            <a href="employer-profile.html" class="sidebar-nav-item">
+                <i class="fa-solid fa-house"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="profile.html" class="sidebar-nav-item">
+                <i class="fa-solid fa-user"></i>
+                <span>Profile</span>
+            </a>
+
+            <a href="job-listing.html" class="sidebar-nav-item">
+                <i class="fa-solid fa-briefcase"></i>
+                <span>Jobs</span>
+            </a>
+
+            <a href="applicants.html" class="sidebar-nav-item active">
+                <i class="fa-solid fa-file-lines"></i>
+                <span>Applicants</span>
+            </a>
+        </nav>
+
+        <!-- User -->
+        <div class="sidebar-bottom-actions">
+
+            <div class="settings-theme-row" style="margin: auto;">
+                <a href="settings.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <button class="theme-toggle" id="themeToggle">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+            <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+
+    </aside>
+
+    <div class="profile-wrapper">
+
+        <div class="profile-card">
+
+            <h2 id="name"></h2>
+
+            <div class="profile-grid">
+
+                <div>
+                    <label>Email</label>
+                    <div id="email"></div>
+                </div>
+
+                <div>
+                    <label>Phone</label>
+                    <div id="phone"></div>
+                </div>
+
+                <div>
+                    <label>Status</label>
+                    <div id="status"></div>
+                </div>
+
+                <div>
+                    <label>Resume</label>
+                    <div id="resume"></div>
+                </div>
+
+                <div class="full">
+                    <label>Skills</label>
+                    <div id="skills"></div>
+                </div>
+
+                <div>
+                    <label>Education</label>
+                    <div id="education"></div>
+                </div>
+
+                <div class="full">
+                    <label>Profile Summary</label>
+                    <p id="summary"></p>
+                </div>
+
+            </div>
+
+            <div class="actions-row">
+                <button class="action-btn edit-btn" onclick="updateStatus('Selected')">
+                    Accept
+                </button>
+
+                <button class="action-btn delete-btn" onclick="updateStatus('Rejected')">
+                    Reject
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "http://localhost:5000";
+        const params = new URLSearchParams(window.location.search);
+        const applicationId = params.get("id");
+        const employerId = sessionStorage.getItem("userId");
+
+        fetch(`${API}/users/applications/${applicationId}/profile?employerId=${employerId}`)
+            .then(r => r.json())
+            .then(d => {
+
+                const p = d.profile;
+                const a = d.application;
+
+                document.getElementById("name").textContent = p.fullName;
+                document.getElementById("email").textContent = a.applicantEmail;
+                document.getElementById("phone").textContent = a.applicantPhone || "-";
+                document.getElementById("status").textContent = a.status;
+
+                if (p.resume?.resumeUrl) {
+                    document.getElementById("resume").innerHTML =
+                        `<button class="action-btn edit-btn" onclick="window.open('${API}${p.resume.resumeUrl}')">
+View PDF
+</button>`;
+                }
+
+                (p.skills?.primary || []).forEach(s => {
+                    document.getElementById("skills").innerHTML += `<span class="skill">${s}</span>`;
+                });
+
+                document.getElementById("education").textContent =
+                    `${p.education?.degree || ""} ${p.education?.college || ""}`;
+
+                document.getElementById("summary").textContent = p.summary?.about || "-";
+
+            });
+
+        function updateStatus(status) {
+
+            fetch(`${API}/users/applications/status/${applicationId}`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status })
+            })
+                .then(() => {
+                    alert("Status updated");
+                    location.reload();
+                });
+
+        }
+
+        function doLogout() {
+            sessionStorage.clear();
+            window.location.href = "/Registeration/login.html";
+        }
+
+        document.addEventListener("DOMContentLoaded", async () => {
+
+            const email = sessionStorage.getItem("userEmail");
+            if (email) document.getElementById("userEmailSidebar").textContent = email;
+
+            loadApplicants();
+
+        });
+
+    </script>
+
+    <script>
+        const toggleBtn = document.getElementById("themeToggle");
+
+        function setTheme(theme) {
+            if (theme === "dark") {
+                document.body.classList.add("dark-theme");
+                toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                document.body.classList.remove("dark-theme");
+                toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+            localStorage.setItem("theme", theme);
+        }
+
+        const saved = localStorage.getItem("theme") || "light";
+        setTheme(saved);
+
+        toggleBtn?.addEventListener("click", () => {
+            const isDark = document.body.classList.contains("dark-theme");
+            setTheme(isDark ? "light" : "dark");
+        });
+    </script>
+
+
+</body>
+
+</html>

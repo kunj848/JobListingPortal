@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Job Portal — Sign in</title>
+    <meta name="description" content="Secure sign in to Job Portal with two-factor OTP." />
+    <link rel="stylesheet" href="login.css" />
+</head>
+<body>
+    <main class="stage">
+        <div class="glow" aria-hidden="true"></div>
+        <div class="orbs" aria-hidden="true">
+            <span class="orb a"></span>
+            <span class="orb b"></span>
+            <span class="orb c"></span>
+        </div>
+
+        <section class="card" aria-label="Job Portal sign in">
+            <section class="pane left" aria-label="Job Portal overview">
+                <div class="brand">
+                    <div class="mark" aria-hidden="true">
+                        <img class="brand-logo" src="logo.png" alt="" width="42" height="42" decoding="async" />
+                    </div>
+                    <div>
+                        <div class="brand-title">TalentWay</div>
+                        <div class="brand-sub">Company Hiring • Candidate Tracking</div>
+                    </div>
+                </div>
+
+                <div class="headline">
+                    <h1>Sign in to your dashboard</h1>
+                    <p>Manage applications, schedule interviews, and track hiring progress.</p>
+                </div>
+
+                <ul class="highlights" aria-label="Key benefits">
+                    <li>Two-factor OTP for safer access</li>
+                    <li>Review candidates and shortlist faster</li>
+                    <li>Track applications and messages in one place</li>
+                </ul>
+            </section>
+
+            <section class="pane right" aria-label="Sign in form">
+                <header class="form-head">
+                    <h2>Welcome back</h2>
+                    <p class="muted" id="formStepLabel">Step 1 of 2 — Enter credentials</p>
+                </header>
+
+                <form class="form" novalidate>
+                    <div class="field">
+                        <label class="label" for="email">Email</label>
+                        <input id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="name@company.com" required />
+                        <small class="error" id="emailError" aria-live="polite"></small>
+                    </div>
+
+                    <div class="field password-wrap">
+                        <label class="label" for="password">Password</label>
+                        <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Enter your password" required />
+                        <button class="toggle" type="button" id="togglePasswordBtn" aria-label="Show or hide password">👁</button>
+                        <small class="error" id="passwordError" aria-live="polite"></small>
+                    </div>
+
+                    <div class="row">
+                        <a class="link" href="forgot password.html">Forgot password?</a>
+                    </div>
+
+                    <!-- <div class="field" id="otpBlock" style="display:none;">
+                        <label class="label" for="loginOtp">OTP (6 digits)</label>
+                        <div class="otp-row">
+                            <input id="loginOtp" name="loginOtp" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="Enter 6-digit OTP" />
+                            <button type="button" class="link" id="resendOtpBtn">Resend</button>
+                        </div>
+                        <small class="muted" id="otpHint">We sent an OTP to your email.</small>
+                        <small class="muted" id="otpTimer" aria-live="polite"></small>
+                        <small class="error" id="loginOtpError" aria-live="polite"></small>
+                    </div> -->
+
+                    <button class="btn" type="submit" id="signInBtn">Sign in</button>
+
+                    <p class="foot">
+                        Don't have an account?
+                        <a class="link strong" href="register.html">Create account</a>
+                    </p>
+                </form>
+            </section>
+        </section>
+    </main>
+
+    <script>
+const API_BASE = "http://localhost:5000";
+
+(function () {
+  const formEl = document.querySelector(".form");
+  const emailInput = document.getElementById("email");
+  const passwordInput = document.getElementById("password");
+  const signInBtn = document.getElementById("signInBtn");
+  const passwordError = document.getElementById("passwordError");
+
+  formEl.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    passwordError.textContent = "";
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value.trim();
+
+    if (!email || !password) {
+      passwordError.textContent = "Email and password required";
+      return;
+    }
+
+    try {
+      signInBtn.disabled = true;
+      signInBtn.textContent = "Sending OTP...";
+
+      const res = await fetch(`${API_BASE}/users/login/send-otp`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data.message || "Login failed");
+      }
+
+      localStorage.setItem("loginEmail", email);
+      window.location.href = "otp.html";
+
+    } catch (err) {
+      passwordError.textContent = err.message || "Invalid email or password";
+    } finally {
+      signInBtn.disabled = false;
+      signInBtn.textContent = "Sign in";
+    }
+  });
+})();
+</script>
+
+
+    <!-- Firebase Analytics (client-side, optional) -->
+    <script type="module">
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-app.js';
+        import { getAnalytics } from 'https://www.gstatic.com/firebasejs/10.13.0/firebase-analytics.js';
+
+        const firebaseConfig = {
+            apiKey: 'AIzaSyDADktL7A_ZQex-oHjEKQnNs-FIJvm7cOs',
+            authDomain: 'jobportal-adae0.firebaseapp.com',
+            projectId: 'jobportal-adae0',
+            storageBucket: 'jobportal-adae0.firebasestorage.app',
+            messagingSenderId: '497950563346',
+            appId: '1:497950563346:web:b9ecdc174e52f0e1698ccb',
+            measurementId: 'G-9CK00SC6NX'
+        };
+
+        const app = initializeApp(firebaseConfig);
+        try { getAnalytics(app); } catch (_) {}
+    </script>
+</body>
+</html>

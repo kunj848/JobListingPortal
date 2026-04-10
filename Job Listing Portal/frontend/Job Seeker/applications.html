@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>My Applications</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="JSDashboard.css">
+</head>
+
+<body>
+
+  <script>
+    (function () {
+      const userId = sessionStorage.getItem("userId");
+      const role = sessionStorage.getItem("userRole");
+
+      // Not logged in
+      if (!userId) {
+        window.location.href = "/Registeration/login.html";
+      }
+
+      // Not a jobseeker
+      if (role !== "jobseeker") {
+        window.location.href = "/Registeration/login.html";
+        return;
+      }
+    })();
+  </script>
+
+  <div class="overlay" id="overlay"></div>
+
+  <!-- Sidebar (same as jobs.html) -->
+  <!-- JOBSEEKER SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <div class="help_div">
+      <div class="sidebar-brand">
+        <div class="sidebar-logo">
+          <img src="logo.png" alt="TalentWay">
+        </div>
+        <div class="sidebar-brand-text">
+          <h2>TalentWay</h2>
+          <p>Your Job Portal</p>
+        </div>
+      </div>
+
+      <div class="sidebar-bottom">
+        <div class="user-card">
+          <div class="user-avatar-sidebar">U</div>
+          <span id="userEmailSidebar">user@example.com</span>
+        </div>
+      </div>
+      <!-- Navigation -->
+      <nav class="sidebar-nav">
+        <a href="JSDashboard.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-house"></i>
+          <span>Dashboard</span>
+        </a>
+
+        <a href="jobs.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-briefcase"></i>
+          <span>Find Jobs</span>
+        </a>
+
+        <a href="applications.html" class="sidebar-nav-item active">
+          <i class="fa-solid fa-file-lines"></i>
+          <span>Applications</span>
+        </a>
+
+        <a href="profile.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-user"></i>
+          <span>Profile</span>
+        </a>
+
+      </nav>
+    </div>
+
+    <!-- Brand -->
+    <div class="sidebar-bottom-actions">
+
+      <div class="settings-theme-row" style="margin: auto;">
+        <a href="settings.html" class="sidebar-nav-item">
+          <i class="fa-solid fa-gear"></i>
+          <span>Settings</span>
+        </a>
+
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fa-solid fa-moon"></i>
+        </button>
+      </div>
+
+      <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+
+    </div>
+
+
+  </aside>
+
+  <main class="main-content">
+    <div class="container">
+
+      <!-- Page Header (same as Jobs page) -->
+      <section class="page-header">
+        <h1>My Applications</h1>
+        <p>Track the jobs you have applied for and their current status.</p>
+      </section>
+
+      <!-- Applications Grid -->
+      <div class="applications-grid" id="applicationsList"></div>
+
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const email = sessionStorage.getItem("userEmail");
+      const emailEl = document.getElementById("userEmailSidebar");
+
+      if (email && emailEl) {
+        emailEl.textContent = email;
+      }
+    });
+
+    function doLogout() {
+      sessionStorage.clear();
+
+      // Prevent back button from reopening page
+      window.history.replaceState(null, null, "/Registeration/login.html");
+
+      window.location.href = "/Registeration/login.html";
+    }
+  </script>
+  <script>
+
+    const container = document.getElementById("applicationsList");
+    const userId = sessionStorage.getItem("userId");
+
+    if (!userId) {
+      window.location.href = "/Registeration/login.html";
+    }
+
+    async function loadApplications() {
+
+      try {
+
+        const res = await fetch(`http://localhost:5000/users/applications/my/${userId}`);
+
+        if (!res.ok) throw new Error("Fetch failed");
+
+        const data = await res.json();
+
+        container.innerHTML = "";
+
+        data.applications.forEach(app => {
+
+          const rejected = app.status === "Rejected";
+          const withdrawn = app.status === "Withdrawn";
+
+          const card = document.createElement("div");
+          card.className = "application-card";
+
+          card.innerHTML = `
+
+<span class="application-status">${app.status}</span>
+
+<h3>${app.jobTitle}</h3>
+<div class="company">${app.companyName}</div>
+
+<div class="application-meta">
+<span>
+<i class="fas fa-calendar"></i>
+${new Date(app.appliedAt).toLocaleDateString()}
+</span>
+</div>
+
+${rejected ? `<p style="color:#dc2626;font-weight:600">
+Your application was rejected by employer.
+</p>`: ""}
+
+<div class="status-row">
+
+${(!rejected && !withdrawn) ?
+
+              `<button class="withdraw-btn" onclick="withdrawApplication('${app._id}')">
+Withdraw</button>`
+
+              :
+
+              `<button class="withdraw-btn" onclick="deleteApplication('${app._id}')">
+Delete</button>`
+            }
+
+</div>
+`;
+
+          container.appendChild(card);
+
+        });
+
+      } catch (err) {
+        console.error(err);
+        alert("Failed to load applications");
+      }
+
+    }
+
+    async function withdrawApplication(id) {
+
+      await fetch(`http://localhost:5000/users/applications/withdraw/${id}`, {
+        method: "PUT"
+      });
+
+      loadApplications();
+    }
+
+    async function deleteApplication(id) {
+
+      await fetch(`http://localhost:5000/users/applications/delete/${id}`, {
+        method: "DELETE"
+      });
+
+      loadApplications();
+    }
+
+    loadApplications();
+
+  </script>
+
+  <script>
+    const toggleBtn = document.getElementById("themeToggle");
+
+    function setTheme(theme) {
+      if (theme === "dark") {
+        document.body.classList.add("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+      } else {
+        document.body.classList.remove("dark-theme");
+        toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+      }
+      localStorage.setItem("theme", theme);
+    }
+
+    // Load saved theme
+    const savedTheme = localStorage.getItem("theme") || "light";
+    setTheme(savedTheme);
+
+    toggleBtn.addEventListener("click", () => {
+      const isDark = document.body.classList.contains("dark-theme");
+      setTheme(isDark ? "light" : "dark");
+    });
+  </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>Profile • TalentWay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="JSDashboard.css">
+
+</head>
+
+<body>
+    <script>
+        (function () {
+            const userId = sessionStorage.getItem("userId");
+            const role = sessionStorage.getItem("userRole");
+
+            // Not logged in
+            if (!userId) {
+                window.location.href = "/Registeration/login.html";
+                return;
+            }
+
+            // Not a jobseeker
+            if (role !== "jobseeker") {
+                window.location.href = "/Registeration/login.html";
+                return;
+            }
+        })();
+    </script>
+
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Sidebar (same as jobs.html) -->
+    <!-- JOBSEEKER SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="help_div">
+            <div class="sidebar-brand">
+                <div class="sidebar-logo">
+                    <img src="logo.png" alt="TalentWay">
+                </div>
+                <div class="sidebar-brand-text">
+                    <h2>TalentWay</h2>
+                    <p>Your Job Portal</p>
+                </div>
+            </div>
+
+            <div class="sidebar-bottom">
+                <div class="user-card">
+                    <div class="user-avatar-sidebar">U</div>
+                    <span id="userEmailSidebar">user@example.com</span>
+                </div>
+            </div>
+            <!-- Navigation -->
+            <nav class="sidebar-nav">
+                <a href="JSDashboard.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="jobs.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span>Find Jobs</span>
+                </a>
+
+                <a href="applications.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>Applications</span>
+                </a>
+
+                <a href="profile.html" class="sidebar-nav-item active">
+                    <i class="fa-solid fa-user"></i>
+                    <span>Profile</span>
+                </a>
+
+            </nav>
+        </div>
+
+        <!-- Brand -->
+        <div class="sidebar-bottom-actions">
+
+            <div class="settings-theme-row" style="margin: auto;">
+                <a href="settings.html" class="sidebar-nav-item">
+                    <i class="fa-solid fa-gear"></i>
+                    <span>Settings</span>
+                </a>
+
+                <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="fa-solid fa-moon"></i>
+                </button>
+            </div>
+
+            <button class="logout-sidebar-btn" type="button" onclick="doLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+
+        </div>
+
+
+    </aside>
+
+    <!-- MOBILE MENU TOGGLE -->
+    <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open menu">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+    </button>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="Breadcrumb">
+                <span class="breadcrumb-item"><a href="loginWelcome.html">Home</a></span>
+                <span class="breadcrumb-separator"><i class="fas fa-chevron-right"></i></span>
+                <span class="breadcrumb-item active">Profile</span>
+            </nav>
+
+            <section class="profile-hero">
+                <span class="profile-badge">Profile Builder</span>
+                <h1 class="profile-title">Build a strong professional profile</h1>
+                <p class="profile-subtitle">Add Clear and Accurate Information to help recruiters review your profile
+                    efficiently</p>
+
+                <div class="profile-top">
+                    <label class="avatar" id="avatarLabel" title="Upload profile photo">
+                        <img id="avatarPreview" alt="Profile photo" />
+                        <input type="file" id="profileUpload" accept="image/*" />
+                    </label>
+
+                    <div class="name-block">
+                        <input id="nameInput" type="text" placeholder="Your name" autocomplete="name" />
+                    </div>
+
+                    <div>
+                        <div class="progress-row" aria-label="Profile completion">
+                            <div class="progress" aria-hidden="true">
+                                <div class="bar" id="progressBar"></div>
+                            </div>
+                            <span class="progress-text" id="progressText">0%</span>
+                        </div>
+                        <div class="hero-actions" style="margin-top:10px;">
+                            <button class="btn btn-ghost" id="btnReset" type="button">
+                                <i class="fas fa-rotate-left"></i> Reset</button>
+                            <button class="btn btn-primary" id="btnSave" type="button">
+                                <i class="fas fa-save"></i> Save</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <div class="sections">
+                <!-- Preference -->
+                <section class="section-card" id="preference">
+                    <div class="section-head">
+                        <div class="section-title"><i class="fas fa-sliders-h"></i>
+                            <h3>Preference</h3>
+                        </div>
+                        <small>Role, salary & availability</small>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="prefRole">Preferred job role</label>
+                            <input id="prefRole" data-track="1" type="text" placeholder="Frontend Developer" />
+                            <div class="hint">Use a title recruiters search for.</div>
+                        </div>
+                        <div class="field">
+                            <label for="prefLocation">Preferred location</label>
+                            <input id="prefLocation" data-track="1" type="text" placeholder="Ahmedabad / Remote" />
+                        </div>
+
+                        <div class="field">
+                            <label for="prefWorkMode">Work mode</label>
+                            <select id="prefWorkMode" data-track="1">
+                                <option value="">Select work mode</option>
+                                <option>Remote</option>
+                                <option>Hybrid</option>
+                                <option>On-site</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="prefEmployment">Employment type</label>
+                            <select id="prefEmployment" data-track="1">
+                                <option value="">Select type</option>
+                                <option>Full-time</option>
+                                <option>Internship</option>
+                                <option>Part-time</option>
+                                <option>Contract</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="prefNotice">Notice period</label>
+                            <select id="prefNotice" data-track="1">
+                                <option value="">Select notice period</option>
+                                <option>Immediate</option>
+                                <option>15 Days</option>
+                                <option>1 Month</option>
+                                <option>2 Months</option>
+                                <option>3 Months</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="prefRelocate">Open to relocation</label>
+                            <select id="prefRelocate" data-track="1">
+                                <option value="">Select</option>
+                                <option>Yes</option>
+                                <option>No</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="prefSalary">Expected CTC</label>
+                            <input id="prefSalary" data-track="1" type="text" placeholder="e.g., 6 LPA" />
+                        </div>
+                        <div class="field">
+                            <label for="prefCurrentCtc">Current CTC (optional)</label>
+                            <input id="prefCurrentCtc" type="text" placeholder="e.g., 4.5 LPA" />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Education -->
+                <section class="section-card" id="education">
+                    <div class="section-head">
+                        <div class="section-title"><i class="fas fa-graduation-cap"></i>
+                            <h3>Education</h3>
+                        </div>
+                        <small>Degree, timeline & score</small>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="eduLevel">Education level</label>
+                            <select id="eduLevel" data-track="1">
+                                <option value="">Select level</option>
+                                <option>Doctorate (PhD)</option>
+                                <option>Post Graduation</option>
+                                <option>Graduation</option>
+                                <option>Diploma</option>
+                                <option>12th</option>
+                                <option>10th</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="eduDegree">Degree</label>
+                            <input id="eduDegree" data-track="1" type="text" placeholder="B.Tech / BCA" />
+                        </div>
+
+                        <div class="field">
+                            <label for="eduSpecialization">Specialization</label>
+                            <input id="eduSpecialization" data-track="1" type="text" placeholder="Computer Science" />
+                        </div>
+                        <div class="field">
+                            <label for="eduStartYear">Start year</label>
+                            <input id="eduStartYear" data-track="1" type="number" inputmode="numeric"
+                                placeholder="2022" />
+                        </div>
+
+                        <div class="field">
+                            <label for="eduYear">Passing year</label>
+                            <input id="eduYear" data-track="1" type="number" inputmode="numeric" placeholder="2026" />
+                        </div>
+                        <div class="field">
+                            <label for="eduScore">CGPA / Percentage</label>
+                            <input id="eduScore" data-track="1" type="text" placeholder="8.2 CGPA / 78%" />
+                        </div>
+
+                        <div class="field full">
+                            <label for="eduCollege">College / University</label>
+                            <input id="eduCollege" data-track="1" type="text" placeholder="Your college name" />
+                        </div>
+                        <div class="field full">
+                            <label for="eduCity">City</label>
+                            <input id="eduCity" data-track="1" type="text" placeholder="Ahmedabad" />
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Skills -->
+                <section class="section-card" id="skills">
+                    <div class="section-head">
+                        <div class="section-title"><i class="fas fa-star"></i>
+                            <h3>Key Skills</h3>
+                        </div>
+                        <small>Keywords recruiters search</small>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label for="skillsPrimary">Primary skills</label>
+                            <input id="skillsPrimary" data-track="1" type="text"
+                                placeholder="JavaScript, React, Node.js" />
+                            <div class="hint">Comma-separated works best for ATS.</div>
+                        </div>
+                        <div class="field full">
+                            <label for="skillsSecondary">Secondary skills</label>
+                            <input id="skillsSecondary" data-track="1" type="text" placeholder="MongoDB, SQL, Docker" />
+                        </div>
+                        <div class="field">
+                            <label for="skillsExperience">Total experience</label>
+                            <select id="skillsExperience" data-track="1">
+                                <option value="">Select</option>
+                                <option>Fresher</option>
+                                <option>0–1 years</option>
+                                <option>1–3 years</option>
+                                <option>3–5 years</option>
+                                <option>5+ years</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="skillsTools">Tools / frameworks</label>
+                            <input id="skillsTools" data-track="1" type="text"
+                                placeholder="Git, Postman, Tailwind, Express" />
+                        </div>
+                        <div class="field full">
+                            <label for="skillsHighlights">Skill highlights</label>
+                            <textarea id="skillsHighlights" data-track="1"
+                                placeholder="2–3 bullets: strongest areas, achievements"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Languages -->
+                <section class="section-card" id="languages">
+                    <div class="section-head">
+                        <div class="section-title"><i class="fas fa-language"></i>
+                            <h3>Languages</h3>
+                        </div>
+                        <small>Proficiency matters</small>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="lang1Name">Language</label>
+                            <input id="lang1Name" data-track="1" type="text" placeholder="English" />
+                        </div>
+                        <div class="field">
+                            <label for="lang1Level">Proficiency</label>
+                            <select id="lang1Level" data-track="1">
+                                <option value="">Select</option>
+                                <option>Basic</option>
+                                <option>Intermediate</option>
+                                <option>Professional</option>
+                                <option>Native</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="lang2Name">Language (optional)</label>
+                            <input id="lang2Name" type="text" placeholder="Hindi" />
+                        </div>
+                        <div class="field">
+                            <label for="lang2Level">Proficiency</label>
+                            <select id="lang2Level">
+                                <option value="">Select</option>
+                                <option>Basic</option>
+                                <option>Intermediate</option>
+                                <option>Professional</option>
+                                <option>Native</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="lang3Name">Language (optional)</label>
+                            <input id="lang3Name" type="text" placeholder="Gujarati" />
+                        </div>
+                        <div class="field">
+                            <label for="lang3Level">Proficiency</label>
+                            <select id="lang3Level">
+                                <option value="">Select</option>
+                                <option>Basic</option>
+                                <option>Intermediate</option>
+                                <option>Professional</option>
+                                <option>Native</option>
+                            </select>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Internships -->
+                <section class="section-card" id="internships">
+                    <div class="section-head">
+                        <div class="section-title"><i class="fas fa-clipboard"></i>
+                            <h3>Internships</h3>
+                        </div>
+                        <small>Company, stack & outcomes</small>
+                    </div>
+                    <div class="section-split">Internship 1</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="internCompany">Company</label>
+                            <input id="internCompany" data-track="1" type="text" placeholder="Company name" />
+                        </div>
+                        <div class="field">
+                            <label for="internRole">Role</label>
+                            <input id="internRole" data-track="1" type="text" placeholder="Web Developer Intern" />
+                        </div>
+                        <div class="field">
+                            <label for="internDuration">Duration</label>
+                            <input id="internDuration" data-track="1" type="text" placeholder="Jun 2024 – Aug 2024" />
+                        </div>
+                        <div class="field">
+                            <label for="internLocation">Location</label>
+                            <input id="internLocation" data-track="1" type="text" placeholder="Remote / Ahmedabad" />
+                        </div>
+                        <div class="field full">
+                            <label for="internStack">Tech stack</label>
+                            <input id="internStack" data-track="1" type="text" placeholder="React, Node.js, MongoDB" />
+                        </div>
+                        <div class="field full">
+                            <label for="internResp">Responsibilities</label>
+                            <textarea id="internResp" data-track="1"
+                                placeholder="What you worked on (2–5 bullets)"></textarea>
+                        </div>
+                        <div class="field full">
+                            <label for="internAch">Achievements (optional)</label>
+                            <textarea id="internAch" placeholder="Metrics, improvements, results"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects -->
+                <section class="section-card" id="projects">
+                    <div class="section-head">
+                        <div class="section-title"><i class="fas fa-diagram-project"></i>
+                            <h3>Projects</h3>
+                        </div>
+                        <small>Links + highlights</small>
+                    </div>
+                    <div class="section-split">Project 1</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="proj1Name">Project name</label>
+                            <input id="proj1Name" data-track="1" type="text" placeholder="Job Portal Web App" />
+                        </div>
+                        <div class="field">
+                            <label for="proj1Role">Your role</label>
+                            <input id="proj1Role" data-track="1" type="text" placeholder="Full Stack Developer" />
+                        </div>
+                        <div class="field">
+                            <label for="proj1Duration">Duration</label>
+                            <input id="proj1Duration" data-track="1" type="text" placeholder="Jan 2024 – Mar 2024" />
+                        </div>
+                        <div class="field">
+                            <label for="proj1Stack">Tech stack</label>
+                            <input id="proj1Stack" data-track="1" type="text"
+                                placeholder="Node.js, Express, MongoDB, HTML/CSS" />
+                        </div>
+                        <div class="field">
+                            <label for="proj1Live">Live link (optional)</label>
+                            <input id="proj1Live" type="url" placeholder="https://..." />
+                        </div>
+                        <div class="field">
+                            <label for="proj1Repo">GitHub repo (optional)</label>
+                            <input id="proj1Repo" type="url" placeholder="https://github.com/..." />
+                        </div>
+                        <div class="field full">
+                            <label for="proj1Desc">Highlights</label>
+                            <textarea id="proj1Desc" data-track="1"
+                                placeholder="Features, architecture, results (2–6 bullets)"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="section-split">Project 2 (optional)</div>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="proj2Name">Project name</label>
+                            <input id="proj2Name" type="text" placeholder="Portfolio Website" />
+                        </div>
+                        <div class="field">
+                            <label for="proj2Stack">Tech stack</label>
+                            <input id="proj2Stack" type="text" placeholder="HTML, CSS, JavaScript" />
+                        </div>
+                        <div class="field full">
+                            <label for="proj2Desc">Highlights</label>
+                            <textarea id="proj2Desc" placeholder="Short description and key features"></textarea>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Summary -->
+                <section class="section-card" id="summary">
+                    <div class="section-head">
+                        <div class="section-title"><i class="fas fa-pen"></i>
+                            <h3>Profile Summary</h3>
+                        </div>
+                        <small>Bio + contact + links</small>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label for="headline">Headline</label>
+                            <input id="headline" data-track="1" type="text"
+                                placeholder="MERN Developer • Strong UI + API skills" />
+                        </div>
+                        <div class="field full">
+                            <label for="summaryInput">About you</label>
+                            <textarea id="summaryInput" data-track="1"
+                                placeholder="I’m a full-stack developer focused on clean UI, scalable APIs..."
+                                maxlength="700"></textarea>
+                            <div class="hint">Include stack + what you want + proof (projects/internship).</div>
+                        </div>
+
+                        <div class="field">
+                            <label for="contactEmail">Contact email</label>
+                            <input id="contactEmail" data-track="1" type="email" placeholder="you@example.com"
+                                autocomplete="email" />
+                        </div>
+                        <div class="field">
+                            <label for="contactPhone">Phone</label>
+                            <input id="contactPhone" data-track="1" type="tel" placeholder="+91 XXXXX XXXXX"
+                                autocomplete="tel" />
+                        </div>
+
+                        <div class="field">
+                            <label for="linkLinkedIn">LinkedIn (optional)</label>
+                            <input id="linkLinkedIn" type="url" placeholder="https://linkedin.com/in/..." />
+                        </div>
+                        <div class="field">
+                            <label for="linkGithub">GitHub (optional)</label>
+                            <input id="linkGithub" type="url" placeholder="https://github.com/..." />
+                        </div>
+                        <div class="field full">
+                            <label for="linkPortfolio">Portfolio (optional)</label>
+                            <input id="linkPortfolio" type="url" placeholder="https://your-portfolio.com" />
+                        </div>
+                    </div>
+                    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn btn-ghost" id="btnSummaryTip" type="button">
+                            <i class="fas fa-lightbulb"></i> Auto tip</button>
+                    </div>
+                </section>
+
+                <!-- Resume -->
+                <section class="section-card" id="resume">
+                    <div class="section-head">
+                        <div class="section-title"><i class="fas fa-file-arrow-up"></i>
+                            <h3>Resume</h3>
+                        </div>
+                        <small>Upload or share a link</small>
+                    </div>
+                    <div class="form-grid">
+                        <div class="field full">
+                            <label>Upload Resume (PDF)</label>
+                            <input type="file" id="resumeInput" accept="application/pdf">
+                            <div class="hint">
+                                Only PDF resumes are allowed. Browser can’t restore file selection after refresh;
+                                you can also provide a link below.
+                            </div>
+
+                            <div id="atsCard"
+                                style="margin-top:12px; padding:14px; border-radius:14px; border:1px solid rgba(26,34,56,0.10); background: linear-gradient(135deg, rgba(157,170,242,0.12), rgba(255,106,61,0.08));">
+                                <div
+                                    style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+                                    <div>
+                                        <div style="font-weight:900; color: var(--ink);">ATS Friendliness</div>
+                                        <div id="atsLabel" class="muted" style="margin-top:2px;">
+                                            Upload a resume to analyze
+                                        </div>
+                                    </div>
+                                    <div style="min-width:180px;">
+                                        <div style="display:flex; align-items:center; gap:10px;">
+                                            <div
+                                                style="flex:1; height:10px; background: rgba(26,34,56,0.10); border-radius:999px; overflow:hidden;">
+                                                <div id="atsBar"
+                                                    style="height:100%; width:0%; background: linear-gradient(90deg, var(--accent), var(--accent2)); border-radius:999px;">
+                                                </div>
+                                            </div>
+                                            <div style="font-weight:900; color: var(--ink);"><span id="atsPct">0</span>%
+                                            </div>
+                                        </div>
+                                        <div class="muted" style="font-size:12px; margin-top:4px;">Grade:
+                                            <span id="atsGrade" style="font-weight:900;">—</span>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div id="atsNotes" class="muted" style="margin-top:10px; font-size:12px;">
+                                    This is a best‑effort local analysis (PDF text). Final ATS results vary by
+                                    company/ATS.
+                                </div>
+
+                                <div style="margin-top:10px; display:grid; grid-template-columns:1fr; gap:6px;">
+                                    <div id="atsChecks" class="muted" style="font-size:12px;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="field full">
+                            <label for="resumeLink">Resume link (optional)</label>
+                            <input id="resumeLink" type="url" placeholder="https://drive.google.com/..." />
+                        </div>
+                        <div class="field full">
+                            <label for="coverNote">Cover note (optional)</label>
+                            <textarea id="coverNote" placeholder="2–4 lines: why you fit the role"></textarea>
+                        </div>
+                    </div>
+                    <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+                        <button class="btn btn-ghost" id="btnClearResume" type="button">
+                            <i class="fas fa-trash"></i> Clear resume</button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+        const API_BASE = "http://localhost:5000";
+
+        document.addEventListener('DOMContentLoaded', function () {
+            setupSidebar();
+            setupSidebarToggle();
+            setupNavigation();
+            setupResponsiveResize();
+            loadUserInfo();
+            setupProfileUX();
+            setActiveFromUrl();
+            loadProfile();
+        });
+
+        function safeGet(key) {
+            try {
+                return sessionStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function safeSetLocal(key, value) {
+            try {
+                localStorage.setItem(key, value);
+                return true;
+            } catch {
+                return false;
+            }
+        }
+
+        function safeGetLocal(key) {
+            try {
+                return localStorage.getItem(key);
+            } catch {
+                return null;
+            }
+        }
+
+        function goToPage(page) {
+            window.location.href = page;
+        }
+
+        async function loadProfile() {
+            const userId = sessionStorage.getItem("userId");
+            if (!userId) return;
+
+            const res = await fetch(`${API_BASE}/users/jobseeker/profile/${userId}`);
+            const data = await res.json();
+
+            if (!data) return;
+
+            nameInput.value = data.fullName || "";
+
+            prefRole.value = data.preferences?.preferredRole || "";
+            prefLocation.value = data.preferences?.preferredLocation || "";
+            prefWorkMode.value = data.preferences?.workMode || "";
+
+            eduDegree.value = data.education?.degree || "";
+            skillsPrimary.value = (data.skills?.primary || []).join(",");
+
+            headline.value = data.summary?.headline || "";
+            summaryInput.value = data.summary?.about || "";
+            contactEmail.value = data.summary?.contactEmail || "";
+            contactPhone.value = data.summary?.contactPhone || "";
+
+            // Resume link
+            if (data.resume?.resumeLink) {
+                resumeLink.value = data.resume.resumeLink;
+            }
+
+            // Resume PDF preview
+            if (data.resume?.resumeUrl) {
+                const resumeDiv = document.createElement("div");
+                resumeDiv.innerHTML = `
+                <p style="margin-top:8px; font-weight: 700;">
+                Uploaded Resume:
+                <a href="http://localhost:5000${data.resume.resumeUrl}" target="_blank">
+                    <button class="btn-primary"> View PDF </button>
+                </a>
+                </p>
+            `;
+                document.getElementById("resume").appendChild(resumeDiv);
+            }
+
+            updateProfileCompletion();
+        }
+
+
+        function doLogout() {
+            try {
+                sessionStorage.clear();
+            } catch { }
+
+            // Prevent back button from reopening profile page
+            window.history.replaceState(null, null, "/Registeration/login.html");
+
+            window.location.href = "/Registeration/login.html";
+        }
+
+
+        function setupSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const collapseBtn = document.getElementById('collapseBtn');
+            if (!sidebar || !collapseBtn) return;
+
+            collapseBtn.addEventListener('click', function () {
+                if (window.innerWidth <= 768) return;
+                sidebar.classList.toggle('collapsed');
+                safeSetLocal('sidebarCollapsed', sidebar.classList.contains('collapsed') ? '1' : '0');
+            });
+        }
+
+        function setupSidebarToggle() {
+            const toggleBtn = document.getElementById('sidebarToggle');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            if (!toggleBtn || !sidebar || !overlay) return;
+
+            function openSidebar() {
+                sidebar.classList.add('active');
+                overlay.classList.add('active');
+                overlay.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeSidebar() {
+                sidebar.classList.remove('active');
+                overlay.classList.remove('active');
+                overlay.setAttribute('aria-hidden', 'true');
+                document.body.style.overflow = '';
+            }
+
+            toggleBtn.addEventListener('click', function () {
+                if (sidebar.classList.contains('active')) closeSidebar();
+                else openSidebar();
+            });
+
+            overlay.addEventListener('click', closeSidebar);
+
+            window.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') closeSidebar();
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth > 768) closeSidebar();
+            });
+
+            window.__closeProfileSidebar = closeSidebar;
+        }
+
+        function setupResponsiveResize() {
+            let resizeTimeout;
+
+            function applyResponsiveSidebar() {
+                const sidebar = document.getElementById('sidebar');
+                if (!sidebar) return;
+                const width = window.innerWidth;
+
+                if (width <= 768) {
+                    sidebar.classList.remove('collapsed');
+                    sidebar.classList.remove('can-hover');
+                } else {
+                    sidebar.classList.add('can-hover');
+                    if (width <= 1024) {
+                        sidebar.classList.add('collapsed');
+                    } else {
+                        const saved = safeGetLocal('sidebarCollapsed');
+                        if (saved === '1') sidebar.classList.add('collapsed');
+                        else if (saved === '0') sidebar.classList.remove('collapsed');
+                        else sidebar.classList.remove('collapsed');
+                    }
+                }
+            }
+
+            window.addEventListener('resize', function () {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(applyResponsiveSidebar, 160);
+            });
+
+            applyResponsiveSidebar();
+        }
+
+        function setupNavigation() {
+            const navItems = document.querySelectorAll('.sidebar-nav-item[data-page]');
+            navItems.forEach(item => {
+                item.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    navItems.forEach(nav => nav.classList.remove('active'));
+                    this.classList.add('active');
+                    const page = this.getAttribute('data-page');
+                    if (page) goToPage(page);
+                    if (window.innerWidth <= 768) window.__closeProfileSidebar?.();
+                });
+            });
+
+            document.querySelectorAll('[data-scroll]').forEach(node => {
+                node.addEventListener('click', function () {
+                    const id = this.getAttribute('data-scroll');
+                    if (!id) return;
+                    document.querySelectorAll('#sectionNav [data-scroll]').forEach(n => n.classList.remove('active'));
+                    this.classList.add('active');
+                    scrollToSection(id);
+                });
+            });
+        }
+
+        function setActiveFromUrl() {
+            const current = (window.location.pathname.split('/').pop() || 'profile.html').toLowerCase();
+            const navItems = document.querySelectorAll('.sidebar-nav-item[data-page]');
+            navItems.forEach(i => i.classList.remove('active'));
+
+            navItems.forEach(i => {
+                const page = (i.getAttribute('data-page') || '').toLowerCase();
+                if (page && page === current) i.classList.add('active');
+            });
+
+            if (!document.querySelector('.sidebar-nav-item.active')) {
+                document.querySelector('.sidebar-nav-item[data-page="profile.html"]')?.classList.add('active');
+            }
+        }
+
+        function loadUserInfo() {
+            const userEmail = safeGet('userEmail');
+            if (!userEmail) return;
+            document.getElementById('userEmailSidebar').textContent = userEmail;
+            document.getElementById('userInitial').textContent = userEmail.charAt(0).toUpperCase();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => toast.classList.remove('show'), 1500);
+        }
+
+        async function apiPostJson(url, body) {
+            const res = await fetch(url, {
+                method: 'POST',
+                body: JSON.stringify(body || {})
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || data?.ok === false) {
+                const msg = data?.message || `Request failed (${res.status})`;
+                const err = new Error(msg);
+                err.status = res.status;
+                err.data = data;
+                throw err;
+            }
+            return data;
+        }
+
+        function setDefaultAvatar() {
+            const avatarPreview = document.getElementById('avatarPreview');
+            if (!avatarPreview) return;
+            const fallback = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96">
+                <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1a2238"/><stop offset=".5" stop-color="#9daaf2"/><stop offset="1" stop-color="#ff6a3d"/></linearGradient></defs>
+                <rect width="96" height="96" rx="48" fill="url(#g)"/>
+                <circle cx="48" cy="38" r="16" fill="rgba(255,255,255,.95)"/>
+                <path d="M20 84c6-16 20-24 28-24s22 8 28 24" fill="rgba(255,255,255,.95)"/>
+                </svg>`
+            );
+            avatarPreview.src = fallback;
+        }
+
+        function scrollToSection(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (window.innerWidth <= 768) window.__closeProfileSidebar?.();
+        }
+
+        function setupProfileUX() {
+            const avatarPreview = document.getElementById('avatarPreview');
+            const profileUpload = document.getElementById('profileUpload');
+            const nameInput = document.getElementById('nameInput');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const resumeUpload = document.getElementById('resumeUpload');
+            const resumeLink = document.getElementById('resumeLink');
+            const btnSave = document.getElementById('btnSave');
+
+            document.querySelectorAll("input, textarea, select").forEach(el => {
+                el.addEventListener("input", updateProfileCompletion);
+            });
+
+            btnSave.addEventListener("click", async () => {
+                try {
+                    const userId = safeGet("userId");
+                    if (!userId) {
+                        showToast("User not logged in");
+                        return;
+                    }
+
+                    const formData = new FormData();
+
+                    formData.append("userId", userId);
+                    formData.append("fullName", nameInput.value);
+                    formData.append("email", contactEmail.value);
+                    formData.append("contactPhone", contactPhone.value);
+
+                    // resume PDF
+                    const resumeFile = document.getElementById("resumeInput").files[0];
+                    if (resumeFile) {
+                        formData.append("resume", resumeFile);
+                    }
+
+                    // optional link + cover note
+                    formData.append("resumeLink", resumeLink.value);
+                    formData.append("coverNote", coverNote.value);
+
+                    await fetch(`${API_BASE}/users/jobseeker/profile`, {
+                        method: "POST",
+                        body: formData
+                    });
+
+                    showToast("Profile saved successfully");
+                    updateProfileCompletion();
+                } catch (err) {
+                    console.error(err);
+                    showToast(err.message || "Failed to save profile");
+                }
+            });
+
+
+            const btnReset = document.getElementById('btnReset');
+            const btnClearResume = document.getElementById('btnClearResume');
+            const btnSummaryTip = document.getElementById('btnSummaryTip');
+            const summaryInput = document.getElementById('summaryInput');
+
+            const compassCollection = document.getElementById('compassCollection');
+            const compassValidationMode = document.getElementById('compassValidationMode');
+            const compassSchemaJson = document.getElementById('compassSchemaJson');
+            const compassFieldIds = document.getElementById('compassFieldIds');
+            const btnGenerateCompassSchema = document.getElementById('btnGenerateCompassSchema');
+            const btnCopyCompassSchema = document.getElementById('btnCopyCompassSchema');
+            const btnCopyFieldIds = document.getElementById('btnCopyFieldIds');
+            const btnApplyCompassSchema = document.getElementById('btnApplyCompassSchema');
+
+            const atsLabel = document.getElementById('atsLabel');
+            const atsBar = document.getElementById('atsBar');
+            const atsPct = document.getElementById('atsPct');
+            const atsGrade = document.getElementById('atsGrade');
+            const atsChecks = document.getElementById('atsChecks');
+
+            setDefaultAvatar();
+
+            // Holds a new photo picked by the user (data URL). Stored in MongoDB on Save.
+            let pendingProfilePhotoDataUrl = '';
+
+            // Profile photo validation (only image, <=3MB)
+            profileUpload?.addEventListener('change', function (e) {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+
+                const isImage = String(file.type || '').toLowerCase().startsWith('image/');
+                const maxBytes = 3 * 1024 * 1024; // 3MB
+                if (!isImage) {
+                    try { profileUpload.value = ''; } catch { }
+                    showToast('Only image files are allowed for profile photo');
+                    return;
+                }
+                if (file.size > maxBytes) {
+                    try { profileUpload.value = ''; } catch { }
+                    showToast('Profile photo must be ≤ 3MB');
+                    return;
+                }
+
+                // Preview immediately
+                avatarPreview.src = URL.createObjectURL(file);
+
+                // Convert to data URL so we can store it in MongoDB via /api/user/profile/update
+                const reader = new FileReader();
+                reader.onload = function () {
+                    pendingProfilePhotoDataUrl = String(reader.result || '');
+                    showToast('Photo updated (will save on Save button)');
+                };
+                reader.onerror = function () {
+                    pendingProfilePhotoDataUrl = '';
+                    showToast('Failed to read photo');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Initial ATS state
+            renderAts({ score: 0, grade: '—', label: 'Upload a resume to analyze', checks: [] });
+
+            const trackedFields = Array.from(document.querySelectorAll('[data-track="1"]'));
+
+            function listTrackedFieldIds() {
+                return trackedFields
+                    .map((el) => String(el?.id || '').trim())
+                    .filter(Boolean)
+                    .sort((a, b) => a.localeCompare(b));
+            }
+
+            function buildProfileOnlyJsonSchema() {
+                // Separate Compass schema (NOT the User schema): only the profile draft payload.
+                return {
+                    bsonType: 'object',
+                    required: ['userId', 'fields'],
+                    additionalProperties: true,
+                    properties: {
+                        userId: { bsonType: 'objectId' },
+                        name: { bsonType: 'string', maxLength: 60 },
+                        resumeLink: { bsonType: 'string', maxLength: 2048 },
+                        photo: {
+                            bsonType: ['object', 'null'],
+                            additionalProperties: true,
+                            properties: {
+                                data: { bsonType: ['binData', 'null'] },
+                                contentType: { bsonType: 'string', maxLength: 120 },
+                                fileName: { bsonType: 'string', maxLength: 255 },
+                                size: { bsonType: ['int', 'long', 'null'], minimum: 0 },
+                                updatedAt: { bsonType: ['date', 'null'] },
+                            }
+                        },
+                        fields: {
+                            bsonType: 'array',
+                            maxItems: 300,
+                            items: {
+                                bsonType: 'object',
+                                required: ['id'],
+                                additionalProperties: true,
+                                properties: {
+                                    id: {
+                                        bsonType: 'string',
+                                        maxLength: 64,
+                                        pattern: '^[A-Za-z][A-Za-z0-9_-]{0,63}$'
+                                    },
+                                    value: { bsonType: 'string', maxLength: 2000 }
+                                }
+                            }
+                        },
+                        createdAt: { bsonType: 'date' },
+                        updatedAt: { bsonType: 'date' }
+                    }
+                };
+            }
+
+            async function copyText(text) {
+                const s = String(text ?? '');
+                if (!s) return false;
+                try {
+                    await navigator.clipboard.writeText(s);
+                    return true;
+                } catch {
+                    try {
+                        const ta = document.createElement('textarea');
+                        ta.value = s;
+                        ta.style.position = 'fixed';
+                        ta.style.left = '-9999px';
+                        document.body.appendChild(ta);
+                        ta.select();
+                        const ok = document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        return ok;
+                    } catch {
+                        return false;
+                    }
+                }
+            }
+
+            function renderCompassSchema() {
+                if (!compassSchemaJson || !compassFieldIds) return;
+
+                const schema = buildProfileOnlyJsonSchema();
+                compassSchemaJson.value = JSON.stringify(schema, null, 2);
+
+                const ids = listTrackedFieldIds();
+                const collectionName = String(compassCollection?.value || 'job_portal_profile_draft').trim();
+                const mode = String(compassValidationMode?.value || 'warn').trim();
+                const uri = 'mongodb://127.0.0.1:27017/mongo_job_portal';
+
+                compassFieldIds.value = [
+                    `# Database URI: ${uri}`,
+                    `# Collection: ${collectionName}`,
+                    `# ValidationAction: ${mode}`,
+                    '',
+                    ...ids
+                ].join('\n');
+            }
+
+            function normalizeString(v, maxLen) {
+                const s = String(v ?? '').replace(/\s+/g, ' ').trim();
+                if (typeof maxLen === 'number') return s.slice(0, maxLen);
+                return s;
+            }
+
+            function escapeHtml(s) {
+                return String(s || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function loadScriptOnce(url, globalName) {
+                return new Promise((resolve, reject) => {
+                    try {
+                        if (globalName && window[globalName]) return resolve(window[globalName]);
+                        const existing = document.querySelector(`script[data-src="${url}"]`);
+                        if (existing) {
+                            existing.addEventListener('load', () => resolve(globalName ? window[globalName] : true), { once: true });
+                            existing.addEventListener('error', reject, { once: true });
+                            return;
+                        }
+                        const s = document.createElement('script');
+                        s.src = url;
+                        s.async = true;
+                        s.defer = true;
+                        s.dataset.src = url;
+                        s.onload = () => resolve(globalName ? window[globalName] : true);
+                        s.onerror = reject;
+                        document.head.appendChild(s);
+                    } catch (e) {
+                        reject(e);
+                    }
+                });
+            }
+
+            function renderAts(result) {
+                if (!atsBar || !atsPct || !atsGrade || !atsLabel || !atsChecks) return;
+                const pct = Math.max(0, Math.min(100, Number(result?.score ?? 0)));
+                atsBar.style.width = pct + '%';
+                atsPct.textContent = String(pct);
+                atsGrade.textContent = String(result?.grade || '—');
+                atsLabel.textContent = String(result?.label || 'ATS analysis');
+
+                const items = Array.isArray(result?.checks) ? result.checks : [];
+                atsChecks.innerHTML = items.map((c) => {
+                    const status = c?.status || 'warn';
+                    const icon = status === 'ok' ? '✓' : (status === 'bad' ? '!' : '•');
+                    const msg = String(c?.message || '');
+                    return `
+                        <div class="ats-item">
+                            <div class="ats-dot ${status}">${icon}</div>
+                            <div class="ats-text">${escapeHtml(msg)}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            function clearAllErrors() {
+                document.querySelectorAll('.field.invalid').forEach(f => f.classList.remove('invalid'));
+                document.querySelectorAll('.error-msg').forEach(e => e.textContent = '');
+            }
+
+            function ensureErrorEl(fieldWrap) {
+                if (!fieldWrap) return null;
+                let el = fieldWrap.querySelector('.error-msg');
+                if (!el) {
+                    el = document.createElement('div');
+                    el.className = 'error-msg';
+                    el.setAttribute('aria-live', 'polite');
+                    fieldWrap.appendChild(el);
+                }
+                return el;
+            }
+
+            function setFieldError(inputEl, message) {
+                const fieldWrap = inputEl?.closest?.('.field');
+                if (fieldWrap) fieldWrap.classList.add('invalid');
+                const errorEl = ensureErrorEl(fieldWrap);
+                if (errorEl) errorEl.textContent = String(message || 'Invalid value');
+                try { inputEl?.setAttribute?.('aria-invalid', 'true'); } catch { }
+            }
+
+            function clearFieldError(inputEl) {
+                const fieldWrap = inputEl?.closest?.('.field');
+                if (fieldWrap) fieldWrap.classList.remove('invalid');
+                const errorEl = fieldWrap ? fieldWrap.querySelector('.error-msg') : null;
+                if (errorEl) errorEl.textContent = '';
+                try { inputEl?.removeAttribute?.('aria-invalid'); } catch { }
+            }
+
+            function isValidEmailValue(v) {
+                const s = normalizeString(v, 254);
+                if (!s) return false; // now required
+                return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+            }
+
+            function isValidPhoneValue(v) {
+                const s = String(v ?? '').trim();
+                if (!s) return false; // now required
+                const compact = s.replace(/\s+/g, '');
+                if (/^\+[1-9]\d{9,14}$/.test(compact)) return true;
+                const digits = compact.replace(/\D/g, '');
+                return digits.length >= 10 && digits.length <= 15;
+            }
+
+            function isValidUrlValue(v, optional = true) {
+                const s = normalizeString(v, 2048);
+                if (!s) return optional;
+                try {
+                    const u = new URL(s);
+                    return u.protocol === 'http:' || u.protocol === 'https:';
+                } catch {
+                    return false;
+                }
+            }
+
+            function computeAtsScore(text) {
+                const raw = String(text || '');
+                const normalized = raw.replace(/\u0000/g, '').replace(/\s+/g, ' ').trim();
+                const words = normalized ? normalized.split(' ').filter(Boolean) : [];
+                const wordCount = words.length;
+
+                const hasEmail = /[^\s@]+@[^\s@]+\.[^\s@]+/.test(normalized);
+                const hasPhone = /\+?[0-9][0-9\s\-()]{9,}/.test(normalized);
+
+                const lower = normalized.toLowerCase();
+                const sections = [
+                    { re: /(work experience|experience|employment)/i },
+                    { re: /(education|academics|qualification)/i },
+                    { re: /(skills|technical skills|key skills)/i },
+                    { re: /(projects|project experience)/i },
+                ];
+                const sectionHits = sections.filter(s => s.re.test(normalized)).length;
+
+                const bulletCount = (normalized.match(/[•\u2022\-\*]\s+/g) || []).length;
+                const hasBullets = bulletCount >= 3;
+
+                const actionVerbHits = (lower.match(/\b(built|developed|implemented|designed|created|optimized|improved|led|owned|delivered|automated|integrated)\b/g) || []).length;
+                const hasActionVerbs = actionVerbHits >= 3;
+
+                const tooShort = wordCount < 150;
+                const tooLong = wordCount > 1400;
+
+                let score = 0;
+                if (!tooShort && !tooLong) score += 25;
+                else if (wordCount >= 100 && wordCount <= 1800) score += 15;
+                else score += 5;
+
+                if (hasEmail) score += 10;
+                if (hasPhone) score += 10;
+
+                score += Math.min(25, sectionHits * 8);
+
+                if (hasBullets) score += 15;
+                else if (bulletCount >= 1) score += 8;
+
+                if (hasActionVerbs) score += 10;
+                else if (actionVerbHits >= 1) score += 5;
+
+                const nonAscii = (normalized.match(/[\u0080-\uFFFF]/g) || []).length;
+                const weirdRatio = normalized.length ? (nonAscii / normalized.length) : 0;
+                if (wordCount < 50) score = Math.min(score, 25);
+                if (weirdRatio > 0.25) score = Math.max(0, score - 10);
+
+                score = Math.max(0, Math.min(100, Math.round(score)));
+
+                const grade = score >= 85 ? 'A' :
+                    score >= 70 ? 'B' :
+                        score >= 55 ? 'C' :
+                            score >= 40 ? 'D' : 'E';
+                const label = score >= 70 ? 'Good ATS-friendly resume' :
+                    score >= 55 ? 'Fair ATS-friendly resume' :
+                        'Needs ATS improvements';
+
+                const checks = [];
+                checks.push({ status: (!tooShort && !tooLong) ? 'ok' : 'warn', message: `Length: ${wordCount} words (recommended ~150–1400)` });
+                checks.push({ status: hasEmail ? 'ok' : 'bad', message: hasEmail ? 'Email detected' : 'Email not detected (add a visible email)' });
+                checks.push({ status: hasPhone ? 'ok' : 'warn', message: hasPhone ? 'Phone number detected' : 'Phone not detected (recommended)' });
+                checks.push({ status: sectionHits >= 3 ? 'ok' : sectionHits >= 2 ? 'warn' : 'bad', message: `Common sections found: ${sectionHits}/4 (Experience, Education, Skills, Projects)` });
+                checks.push({ status: hasBullets ? 'ok' : 'warn', message: `Bullets found: ${bulletCount} (bullets improve ATS readability)` });
+                checks.push({ status: hasActionVerbs ? 'ok' : 'warn', message: hasActionVerbs ? 'Action verbs detected' : 'Add more action verbs (built, developed, implemented...)' });
+                if (wordCount < 50) checks.push({ status: 'bad', message: 'Very little extractable text found (PDF might be scanned/image-based).' });
+
+                return { score, grade, label, checks };
+            }
+
+            async function extractTextFromPdf(arrayBuffer) {
+                const pdfjsLib = await loadScriptOnce('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js', 'pdfjsLib');
+                if (!pdfjsLib) throw new Error('PDF parser failed to load');
+                try { pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js'; } catch { }
+
+                const loadingTask = pdfjsLib.getDocument({ data: arrayBuffer });
+                const pdf = await loadingTask.promise;
+                let text = '';
+                const maxPages = Math.min(pdf.numPages || 0, 8);
+                for (let i = 1; i <= maxPages; i++) {
+                    const page = await pdf.getPage(i);
+                    const content = await page.getTextContent();
+                    const strings = (content.items || []).map(it => it.str).filter(Boolean);
+                    text += strings.join(' ') + '\n';
+                }
+                return text;
+            }
+
+            async function analyzeResumeFile(file) {
+                if (!file) return;
+                const name = String(file.name || '').toLowerCase();
+                const ext = name.split('.').pop();
+                const mime = String(file.type || '').toLowerCase();
+
+                // Only PDF allowed
+                const okExt = ext === 'pdf';
+                const okMime = !mime || mime === 'application/pdf';
+
+                if (!okExt || !okMime) {
+                    renderAts({
+                        score: 0,
+                        grade: '—',
+                        label: 'Invalid resume file',
+                        checks: [{ status: 'bad', message: 'Only PDF resume files are allowed.' }]
+                    });
+                    return;
+                }
+
+                renderAts({
+                    score: 0,
+                    grade: '—',
+                    label: 'Analyzing resume...',
+                    checks: [{ status: 'warn', message: 'Extracting text…' }]
+                });
+
+                const buf = await file.arrayBuffer();
+                let text = '';
+
+                if (ext === 'pdf') {
+                    text = await extractTextFromPdf(buf);
+                } else {
+                    renderAts({
+                        score: 0,
+                        grade: '—',
+                        label: 'Unsupported resume type',
+                        checks: [{ status: 'bad', message: 'Please upload a PDF file.' }]
+                    });
+                    return;
+                }
+
+                const result = computeAtsScore(text);
+                renderAts(result);
+            }
+
+            function parseYear(v) {
+                const s = String(v ?? '').trim();
+                if (!s) return null;
+                const n = Number(s);
+                if (!Number.isFinite(n)) return null;
+                return Math.trunc(n);
+            }
+
+            function validateBeforeSave() {
+                clearAllErrors();
+
+                const invalid = [];
+
+                // Name (required)
+                const name = normalizeString(nameInput?.value || '', 60);
+                if (!name || name.length < 2) {
+                    invalid.push({ el: nameInput, msg: 'Enter your full name (min 2 characters).' });
+                }
+
+                // Preferred role (required)
+                const prefRole = document.getElementById('prefRole');
+                const prefRoleVal = normalizeString(prefRole?.value || '', 60);
+                if (!prefRoleVal || prefRoleVal.length < 2) {
+                    invalid.push({ el: prefRole, msg: 'Enter a preferred job role.' });
+                }
+
+                // Education years logic (optional, but if one is filled, validate both)
+                const eduStart = document.getElementById('eduStartYear');
+                const eduEnd = document.getElementById('eduYear');
+                const y1 = parseYear(eduStart?.value);
+                const y2 = parseYear(eduEnd?.value);
+                const nowYear = new Date().getFullYear();
+                const minYear = 1950;
+                const maxYear = nowYear + 10;
+
+                if (y1 !== null || y2 !== null) {
+                    if (y1 === null) invalid.push({ el: eduStart, msg: 'Enter a valid start year (YYYY).' });
+                    if (y2 === null) invalid.push({ el: eduEnd, msg: 'Enter a valid passing year (YYYY).' });
+                    if (y1 !== null && (y1 < minYear || y1 > maxYear))
+                        invalid.push({ el: eduStart, msg: `Start year must be between ${minYear} and ${maxYear}.` });
+                    if (y2 !== null && (y2 < minYear || y2 > maxYear))
+                        invalid.push({ el: eduEnd, msg: `Passing year must be between ${minYear} and ${maxYear}.` });
+                    if (y1 !== null && y2 !== null && y2 < y1)
+                        invalid.push({ el: eduEnd, msg: 'Passing year must be ≥ start year.' });
+                }
+
+                // Primary skills (required)
+                const skillsPrimary = document.getElementById('skillsPrimary');
+                const skillsPrimaryVal = normalizeString(skillsPrimary?.value || '', 200);
+                if (!skillsPrimaryVal || skillsPrimaryVal.length < 2) {
+                    invalid.push({ el: skillsPrimary, msg: 'Enter at least one primary skill (comma-separated).' });
+                }
+
+                // Summary - if filled, min length
+                const summaryVal = normalizeString(summaryInput?.value || '', 700);
+                if (summaryVal && summaryVal.length < 30) {
+                    invalid.push({ el: summaryInput, msg: 'Write at least 30 characters in “About you”.' });
+                }
+
+                // Contact email (required + format)
+                const contactEmail = document.getElementById('contactEmail');
+                if (!isValidEmailValue(contactEmail?.value || '')) {
+                    invalid.push({ el: contactEmail, msg: 'Enter a valid email address.' });
+                }
+
+                // Phone (required + format)
+                const contactPhone = document.getElementById('contactPhone');
+                if (!isValidPhoneValue(contactPhone?.value || '')) {
+                    invalid.push({
+                        el: contactPhone,
+                        msg: 'Enter a valid phone number (E.164 like +91... or 10–15 digits).'
+                    });
+                }
+
+                // Optional URLs
+                const linkedIn = document.getElementById('linkLinkedIn');
+                if (!isValidUrlValue(linkedIn?.value || '', true)) {
+                    invalid.push({ el: linkedIn, msg: 'Enter a valid LinkedIn URL (http/https).' });
+                }
+
+                const github = document.getElementById('linkGithub');
+                if (!isValidUrlValue(github?.value || '', true)) {
+                    invalid.push({ el: github, msg: 'Enter a valid GitHub URL (http/https).' });
+                }
+
+                const portfolio = document.getElementById('linkPortfolio');
+                if (!isValidUrlValue(portfolio?.value || '', true)) {
+                    invalid.push({ el: portfolio, msg: 'Enter a valid portfolio URL (http/https).' });
+                }
+
+                // Resume validation (either file OR link strongly recommended)
+                const hasResumeFile = !!(resumeUpload && resumeUpload.files && resumeUpload.files.length > 0);
+                const linkVal = normalizeString(resumeLink?.value || '', 2048);
+                const hasResumeLink = !!linkVal;
+
+                if (!hasResumeFile && !hasResumeLink) {
+                    invalid.push({
+                        el: resumeUpload || resumeLink,
+                        msg: 'Upload a PDF resume file or provide a resume link.'
+                    });
+                }
+
+                if (hasResumeLink && !isValidUrlValue(linkVal, false)) {
+                    invalid.push({
+                        el: resumeLink,
+                        msg: 'Resume link must be a valid URL starting with http(s)://.'
+                    });
+                }
+
+                if (hasResumeFile) {
+                    const f = resumeUpload.files[0];
+                    const maxBytes = 5 * 1024 * 1024; // 5MB
+                    const okExt = /\.(pdf)$/i.test(f.name || '');
+                    const mime = String(f.type || '').toLowerCase();
+                    const okMime = !mime || mime === 'application/pdf';
+
+                    if (!okExt || !okMime) {
+                        invalid.push({
+                            el: resumeUpload,
+                            msg: 'Resume must be a PDF file only (no DOCX, images or other files).'
+                        });
+                    }
+                    if (f.size > maxBytes) {
+                        invalid.push({
+                            el: resumeUpload,
+                            msg: 'Resume file must be ≤ 5MB.'
+                        });
+                    }
+                }
+
+                // Enforce max lengths on tracked fields
+                for (const el of trackedFields) {
+                    const tag = (el.tagName || '').toLowerCase();
+                    const type = (el.getAttribute('type') || '').toLowerCase();
+                    if (type === 'checkbox') continue;
+
+                    const raw = tag === 'select' ? (el.value || '') : (el.value || '');
+                    const v = normalizeString(raw, 2000);
+                    if (String(raw || '').length > 2000) {
+                        invalid.push({ el, msg: 'This field is too long.' });
+                    }
+
+                    if (/year$/i.test(el.id)) {
+                        const y = parseYear(v);
+                        const nowYear2 = new Date().getFullYear();
+                        const minYear2 = 1950;
+                        const maxYear2 = nowYear2 + 10;
+                        if (v && (y === null || y < minYear2 || y > maxYear2)) {
+                            invalid.push({
+                                el,
+                                msg: `Enter a valid year between ${minYear2} and ${maxYear2}.`
+                            });
+                        }
+                    }
+                }
+
+                if (invalid.length) {
+                    for (const it of invalid) {
+                        if (it?.el) setFieldError(it.el, it.msg);
+                    }
+                    const first = invalid.find(i => i?.el)?.el;
+                    try {
+                        first?.focus?.();
+                        first?.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+                    } catch { }
+                    showToast('Please fix highlighted fields');
+                    return false;
+                }
+
+                trackedFields.forEach(clearFieldError);
+                clearFieldError(nameInput);
+                return true;
+            }
+
+            function calcProgress() {
+                const total = trackedFields.length + 1; // +1 for resume file OR link
+                let filled = 0;
+
+                trackedFields.forEach(el => {
+                    const tag = (el.tagName || '').toLowerCase();
+                    const type = (el.getAttribute('type') || '').toLowerCase();
+
+                    if (type === 'checkbox') {
+                        if (el.checked) filled++;
+                        return;
+                    }
+
+                    if (tag === 'select') {
+                        if ((el.value || '').toString().trim().length > 0) filled++;
+                        return;
+                    }
+
+                    if (((el.value || '') + '').trim().length > 0) filled++;
+                });
+
+                const hasResumeFile = !!(resumeUpload && resumeUpload.files && resumeUpload.files.length > 0);
+                const hasResumeLink = !!((resumeLink?.value || '').trim());
+                if (hasResumeFile || hasResumeLink) filled++;
+
+                const pct = Math.max(0, Math.min(100, Math.round((filled / total) * 100)));
+                progressBar.style.width = pct + '%';
+                progressText.textContent = pct + '%';
+            }
+
+            function saveDraft() {
+                if (!validateBeforeSave()) return;
+
+                const payload = {
+                    name: normalizeString(nameInput.value || '', 60),
+                    resumeLink: normalizeString(resumeLink?.value || '', 2048),
+                    // Optional: the server converts this data URL into binary and stores it in MongoDB.
+                    ...(pendingProfilePhotoDataUrl ? { photoDataUrl: pendingProfilePhotoDataUrl } : {}),
+                    fields: trackedFields.map(el => {
+                        const tag = (el.tagName || '').toLowerCase();
+                        const type = (el.getAttribute('type') || '').toLowerCase();
+                        let value = '';
+                        if (type === 'checkbox') value = el.checked ? '1' : '0';
+                        else if (tag === 'select') value = el.value || '';
+                        else value = el.value || '';
+                        return { id: el.id, value: normalizeString(value, 2000) };
+                    })
+                };
+
+                const okLocal = safeSetLocal('profileDraft', JSON.stringify(payload));
+
+                const token = safeGet('sessionToken');
+                if (!token) {
+                    showToast(okLocal ? 'Saved locally (login to sync)' : 'Save failed');
+                    return;
+                }
+
+                apiPostJson('/api/user/profile/update', {
+                    token,
+                    fullName: (nameInput.value || '').trim(),
+                    profileDraft: payload,
+                })
+                    .then((r) => {
+                        const email = r?.user?.email || safeGet('userEmail') || '';
+                        if (email) {
+                            document.getElementById('userEmailSidebar').textContent = email;
+                            document.getElementById('userInitial').textContent = email.charAt(0).toUpperCase();
+                        }
+                        pendingProfilePhotoDataUrl = '';
+                        showToast('Saved to database');
+                    })
+                    .catch((err) => {
+                        const msg = err?.message || 'Save failed';
+                        showToast(okLocal ? `Saved locally (${msg})` : msg);
+                    });
+            }
+
+            function loadDraft() {
+                const token = safeGet('sessionToken');
+                if (token) {
+                    apiPostJson('/api/user/profile/get', { token })
+                        .then((r) => {
+                            const draft = r?.user?.profileDraft || null;
+                            const fullName = r?.user?.fullName || '';
+
+                            if (fullName && nameInput) nameInput.value = fullName;
+
+                            if (draft && typeof draft === 'object') {
+                                if (resumeLink) resumeLink.value = draft.resumeLink || '';
+                                (draft.fields || []).forEach(item => {
+                                    if (!item?.id) return;
+                                    const el = document.getElementById(item.id);
+                                    if (!el) return;
+                                    const tag = (el.tagName || '').toLowerCase();
+                                    const type = (el.getAttribute('type') || '').toLowerCase();
+
+                                    if (type === 'checkbox') el.checked = (String(item.value) === '1');
+                                    else if (tag === 'select') el.value = item.value || '';
+                                    else if (tag === 'input' || tag === 'textarea') el.value = item.value || '';
+                                });
+
+                                safeSetLocal('profileDraft', JSON.stringify({
+                                    name: fullName || draft.name || '',
+                                    resumeLink: draft.resumeLink || '',
+                                    fields: draft.fields || [],
+                                }));
+                            }
+                            calcProgress();
+
+                            // Load stored profile photo (if present)
+                            return apiPostJson('/api/user/profile/photo/get', { token })
+                                .then((pr) => {
+                                    const dataUrl = String(pr?.dataUrl || '').trim();
+                                    if (dataUrl && avatarPreview) {
+                                        avatarPreview.src = dataUrl;
+                                    } else {
+                                        setDefaultAvatar();
+                                    }
+                                })
+                                .catch(() => {
+                                    // ignore
+                                });
+                        })
+                        .catch(() => {
+                            tryLoadLocal();
+                        });
+                    return;
+                }
+
+                tryLoadLocal();
+
+                function tryLoadLocal() {
+                    const raw = safeGetLocal('profileDraft');
+                    if (!raw) return;
+                    try {
+                        const payload = JSON.parse(raw);
+                        nameInput.value = payload?.name || '';
+                        if (resumeLink) resumeLink.value = payload?.resumeLink || '';
+                        (payload?.fields || []).forEach(item => {
+                            if (!item?.id) return;
+                            const el = document.getElementById(item.id);
+                            if (!el) return;
+                            const tag = (el.tagName || '').toLowerCase();
+                            const type = (el.getAttribute('type') || '').toLowerCase();
+
+                            if (type === 'checkbox') el.checked = (item.value === '1');
+                            else if (tag === 'select') el.value = item.value || '';
+                            else if (tag === 'input' || tag === 'textarea') el.value = item.value || '';
+                        });
+                    } catch { }
+                }
+            }
+
+            function resetAll() {
+                nameInput.value = '';
+                trackedFields.forEach(el => {
+                    const tag = (el.tagName || '').toLowerCase();
+                    const type = (el.getAttribute('type') || '').toLowerCase();
+                    if (type === 'checkbox') el.checked = false;
+                    else if (tag === 'select') el.value = '';
+                    else el.value = '';
+                });
+                if (resumeUpload) resumeUpload.value = '';
+                if (resumeLink) resumeLink.value = '';
+                try { localStorage.removeItem('profileDraft'); } catch { }
+                setDefaultAvatar();
+                renderAts({ score: 0, grade: '—', label: 'Upload a resume to analyze', checks: [] });
+                showToast('Reset');
+                clearAllErrors();
+                calcProgress();
+            }
+
+            btnSave?.addEventListener('click', saveDraft);
+            btnReset?.addEventListener('click', resetAll);
+
+            // Compass schema helpers
+            btnGenerateCompassSchema?.addEventListener('click', function () {
+                renderCompassSchema();
+                showToast('Schema generated');
+            });
+
+            btnCopyCompassSchema?.addEventListener('click', async function () {
+                renderCompassSchema();
+                const ok = await copyText(compassSchemaJson?.value || '');
+                showToast(ok ? 'Schema copied' : 'Copy failed');
+            });
+
+            btnCopyFieldIds?.addEventListener('click', async function () {
+                renderCompassSchema();
+                const ok = await copyText(compassFieldIds?.value || '');
+                showToast(ok ? 'Field IDs copied' : 'Copy failed');
+            });
+
+            btnApplyCompassSchema?.addEventListener('click', async function () {
+                try {
+                    renderCompassSchema();
+                    const collectionName = String(compassCollection?.value || 'job_portal_profile_draft').trim() || 'job_portal_profile_draft';
+                    const validationAction = String(compassValidationMode?.value || 'warn').trim();
+
+                    const r = await apiPostJson('/api/compass/profile-draft-schema/apply', {
+                        collectionName,
+                        validationAction,
+                        validationLevel: 'moderate',
+                        seedIfEmpty: true,
+                    });
+
+                    const action = r?.result?.action ? ` (${r.result.action})` : '';
+                    showToast(`Schema applied${action}`);
+                } catch (e) {
+                    showToast(e?.message || 'Apply failed');
+                }
+            });
+
+            compassCollection?.addEventListener('input', renderCompassSchema);
+            compassValidationMode?.addEventListener('change', renderCompassSchema);
+
+            // Generate once on load for convenience
+            renderCompassSchema();
+            btnClearResume?.addEventListener('click', function () {
+                if (resumeUpload) resumeUpload.value = '';
+                if (resumeLink) resumeLink.value = '';
+                renderAts({ score: 0, grade: '—', label: 'Upload a resume to analyze', checks: [] });
+                clearFieldError(resumeUpload);
+                clearFieldError(resumeLink);
+                showToast('Resume cleared');
+                calcProgress();
+            });
+
+            btnSummaryTip?.addEventListener('click', function () {
+                if (!summaryInput) return;
+                if (summaryInput.value.trim()) {
+                    showToast('Already has content');
+                    return;
+                }
+                summaryInput.value = 'I’m a results-driven developer who builds responsive UIs and reliable APIs. I enjoy clean code, teamwork, and shipping features that improve user experience.';
+                showToast('Tip applied');
+                calcProgress();
+            });
+
+            trackedFields.forEach(el => el.addEventListener('input', calcProgress));
+            trackedFields.forEach(el => el.addEventListener('input', () => clearFieldError(el)));
+            nameInput?.addEventListener('input', calcProgress);
+            nameInput?.addEventListener('input', () => clearFieldError(nameInput));
+            resumeUpload?.addEventListener('change', calcProgress);
+            resumeUpload?.addEventListener('change', async function (e) {
+                try {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) {
+                        renderAts({ score: 0, grade: '—', label: 'Upload a resume to analyze', checks: [] });
+                        clearFieldError(resumeUpload);
+                        return;
+                    }
+
+                    const name = String(file.name || '').toLowerCase();
+                    const ext = name.split('.').pop();
+                    const mime = String(file.type || '').toLowerCase();
+                    const okExt = ext === 'pdf';
+                    const okMime = !mime || mime === 'application/pdf';
+
+                    if (!okExt || !okMime) {
+                        try { resumeUpload.value = ''; } catch { }
+                        setFieldError(resumeUpload, 'Only PDF resume files are allowed.');
+                        renderAts({ score: 0, grade: '—', label: 'Upload a resume to analyze', checks: [] });
+                        showToast('Only PDF resumes allowed');
+                        return;
+                    }
+
+                    clearFieldError(resumeUpload);
+                    await analyzeResumeFile(file);
+                } catch (err) {
+                    const msg = err?.message || 'ATS analysis failed.';
+                    renderAts({
+                        score: 0,
+                        grade: '—',
+                        label: 'ATS analysis failed',
+                        checks: [{ status: 'bad', message: msg }]
+                    });
+                }
+            });
+            resumeLink?.addEventListener('input', calcProgress);
+            resumeLink?.addEventListener('input', () => clearFieldError(resumeLink));
+
+            const sectionIds = ['compassSchema', 'preference', 'education', 'skills', 'languages', 'internships', 'projects', 'summary', 'resume'];
+            const sectionNav = document.getElementById('sectionNav');
+            const links = sectionNav ? Array.from(sectionNav.querySelectorAll('[data-scroll]')) : [];
+
+            const io = new IntersectionObserver((entries) => {
+                for (const e of entries) {
+                    if (!e.isIntersecting) continue;
+                    const id = e.target.id;
+                    links.forEach(n => n.classList.toggle('active', n.getAttribute('data-scroll') === id));
+                }
+            }, { rootMargin: '-25% 0px -65% 0px', threshold: 0.1 });
+
+            sectionIds.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) io.observe(el);
+            });
+
+            loadDraft();
+            calcProgress();
+        }
+
+        function updateProfileCompletion() {
+
+            const fields = [
+
+                nameInput,
+                prefRole,
+                prefLocation,
+                eduDegree,
+                skillsPrimary,
+                headline,
+                summaryInput,
+                contactEmail,
+                contactPhone
+
+            ];
+
+            let filled = 0;
+
+            fields.forEach(f => {
+                if (f && f.value.trim() !== "") filled++;
+            });
+
+            // Resume counts separately
+            const resumeUploaded =
+                document.getElementById("resumeInput").files.length > 0 ||
+                resumeLink.value.trim() !== "";
+
+            if (resumeUploaded) filled++;
+
+            const total = fields.length + 1;
+
+            const percent = Math.round((filled / total) * 100);
+
+            progressBar.style.width = percent + "%";
+            progressText.textContent = percent + "%";
+
+        }
+
+        function loadUserInfo() {
+            const email = sessionStorage.getItem("userEmail");
+            const emailEl = document.getElementById("userEmailSidebar");
+
+            if (email && emailEl) {
+                emailEl.textContent = email;
+            }
+        }
+
+    </script>
+
+    <script>
+        const toggleBtn = document.getElementById("themeToggle");
+
+        function setTheme(theme) {
+            if (theme === "dark") {
+                document.body.classList.add("dark-theme");
+                toggleBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            } else {
+                document.body.classList.remove("dark-theme");
+                toggleBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            }
+            localStorage.setItem("theme", theme);
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem("theme") || "light";
+        setTheme(savedTheme);
+
+        toggleBtn.addEventListener("click", () => {
+            const isDark = document.body.classList.contains("dark-theme");
+            setTheme(isDark ? "light" : "dark");
+        });
+    </script>
+</body>
+
+</html>

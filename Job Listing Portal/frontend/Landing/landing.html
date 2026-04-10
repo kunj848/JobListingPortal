@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+    <title>TalentWay — Streamline Your Hiring Process</title>
+    <meta name="description" content="Modern job portal for efficient hiring, candidate tracking, and team collaboration.">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.css">
+    <link rel="stylesheet" href="landing.css">
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@4.1.4/dist/locomotive-scroll.min.js"></script>
+</head>
+<body data-scroll-container>
+    <!-- Navigation -->
+    <nav class="nav" id="mainNav">
+        <div class="nav-inner">
+            <div class="brand">
+                <div class="mark" aria-hidden="true">
+                    <img class="brand-logo" src="logo.png" alt="" width="36" height="36" decoding="async">
+                </div>
+                <div>
+                    <div class="brand-title">TalentWay</div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+            
+            <!-- Desktop & Mobile Navigation -->
+            <div class="nav-links" id="navLinks">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#how-it-works" class="nav-link">How it Works</a>
+                <a href="#pricing" class="nav-link">Pricing</a>
+                <a href="/Registeration/login.html" class="btn btn-ghost">Sign In</a>
+                <a href="/Registeration/register.html" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" data-scroll-section>
+        <div class="glow" aria-hidden="true" data-scroll data-scroll-speed="-2"></div>
+        <div class="orbs" aria-hidden="true">
+            <span class="orb a" data-scroll data-scroll-speed="-3"></span>
+            <span class="orb b" data-scroll data-scroll-speed="-2"></span>
+            <span class="orb c" data-scroll data-scroll-speed="-1"></span>
+        </div>
+        
+        <div class="hero-content">
+            <div class="hero-badge" data-scroll data-scroll-speed="1" data-scroll-class="is-inview">
+                <span class="badge-icon">✦</span>
+                <span>Trusted by 5,000+ Companies</span>
+            </div>
+            
+            <h1 class="hero-title" data-scroll data-scroll-speed="1.5" data-scroll-class="is-inview" data-scroll-delay="0.1">
+                Streamline Your
+                <span class="gradient-text">Hiring Process</span>
+            </h1>
+            
+            <p class="hero-desc" data-scroll data-scroll-speed="1" data-scroll-class="is-inview" data-scroll-delay="0.2">
+                Modern job portal that helps companies post openings, track candidates, 
+                and collaborate with hiring teams — all in one intelligent platform.
+            </p>
+            
+            <div class="hero-actions" data-scroll data-scroll-speed="0.8" data-scroll-class="is-inview" data-scroll-delay="0.3">
+                <a href="Registeration/register.html" class="btn btn-primary btn-large">
+                    Start Free Trial
+                    <span class="btn-arrow">→</span>
+                </a>
+                <a href="#demo" class="btn btn-ghost btn-large">
+                    Watch Demo
+                    <span class="btn-icon">▶</span>
+                </a>
+            </div>
+            
+            <div class="hero-stats" data-scroll data-scroll-speed="0.5" data-scroll-class="is-inview" data-scroll-delay="0.4">
+                <div class="stat">
+                    <div class="stat-num">10K+</div>
+                    <div class="stat-label">Active Jobs</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">50K+</div>
+                    <div class="stat-label">Candidates</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">95%</div>
+                    <div class="stat-label">Success Rate</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features" id="features" data-scroll-section>
+        <div class="section-header" data-scroll data-scroll-speed="1" data-scroll-class="is-inview">
+            <div class="section-badge">Features</div>
+            <h2 class="section-title">Everything you need to hire smarter</h2>
+            <p class="section-desc">
+                Powerful features designed to accelerate your recruiting workflow and find the perfect candidates.
+            </p>
+        </div>
+        
+        <div class="features-grid">
+            <div class="feature-card" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                        <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                        <line x1="12" y1="22.08" x2="12" y2="12"></line>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Smart Job Posting</h3>
+                <p class="feature-desc">
+                    Create and publish job listings in minutes with AI-assisted descriptions and automatic distribution to top job boards.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m5.2-14.2l-4.2 4.2m0 4l-4.2 4.2M23 12h-6m-6 0H5m14.2 5.2l-4.2-4.2m0-4l-4.2-4.2"></path>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Candidate Tracking</h3>
+                <p class="feature-desc">
+                    Track every candidate through your hiring pipeline with customizable stages, notes, and automated status updates.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Team Collaboration</h3>
+                <p class="feature-desc">
+                    Work seamlessly with your hiring team through shared dashboards, comments, and real-time notifications.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Analytics & Insights</h3>
+                <p class="feature-desc">
+                    Get actionable insights with detailed analytics on job performance, candidate sources, and hiring metrics.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Secure & Compliant</h3>
+                <p class="feature-desc">
+                    Enterprise-grade security with two-factor authentication, data encryption, and GDPR compliance built-in.
+                </p>
+            </div>
+            
+            <div class="feature-card" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="feature-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                </div>
+                <h3 class="feature-title">Fast & Efficient</h3>
+                <p class="feature-desc">
+                    Lightning-fast interface with instant search, bulk actions, and automated workflows to save hours every week.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section how-it-works" id="how-it-works" data-scroll-section>
+        <div class="section-header" data-scroll data-scroll-speed="1" data-scroll-class="is-inview">
+            <div class="section-badge">How It Works</div>
+            <h2 class="section-title">Start hiring in three simple steps</h2>
+            <p class="section-desc">
+                Get up and running in minutes with our intuitive setup process.
+            </p>
+        </div>
+        
+        <div class="steps">
+            <div class="step" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="step-number">01</div>
+                <div class="step-content">
+                    <h3 class="step-title">Create Your Account</h3>
+                    <p class="step-desc">
+                        Sign up in seconds and set up your company profile with custom branding and team members.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="step" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="step-number">02</div>
+                <div class="step-content">
+                    <h3 class="step-title">Post Your First Job</h3>
+                    <p class="step-desc">
+                        Use our smart templates to create compelling job listings that attract top talent in minutes.
+                    </p>
+                </div>
+            </div>
+            
+            <div class="step" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="step-number">03</div>
+                <div class="step-content">
+                    <h3 class="step-title">Manage & Hire</h3>
+                    <p class="step-desc">
+                        Review applications, schedule interviews, and collaborate with your team to make the perfect hire.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials" data-scroll-section>
+        <div class="section-header" data-scroll data-scroll-speed="1" data-scroll-class="is-inview">
+            <div class="section-badge">Testimonials</div>
+            <h2 class="section-title">Loved by hiring teams everywhere</h2>
+        </div>
+        
+        <div class="testimonials-grid">
+            <div class="testimonial" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "TalentWay completely transformed our hiring process. We cut our time-to-hire by 40% and found better candidates."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-name">Sarah Chen</div>
+                    <div class="author-role">HR Director, TechCorp</div>
+                </div>
+            </div>
+            
+            <div class="testimonial" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "The collaborative features make it so easy to work with our distributed hiring team. Best investment we've made."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-name">Michael Rodriguez</div>
+                    <div class="author-role">Founder, StartupX</div>
+                </div>
+            </div>
+            
+            <div class="testimonial" data-scroll data-scroll-class="is-inview" data-scroll-offset="20%">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">
+                    "Finally, a job portal that actually works. Clean interface, powerful features, and excellent support team."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-name">Emma Williams</div>
+                    <div class="author-role">Talent Manager, GlobalCo</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" data-scroll-section>
+        <div class="cta-content" data-scroll data-scroll-speed="0.5" data-scroll-class="is-inview">
+            <h2 class="cta-title">Ready to transform your hiring?</h2>
+            <p class="cta-desc">
+                Join thousands of companies using TalentWay to find and hire top talent faster.
+            </p>
+            <div class="cta-actions">
+                <a href="Registeration/register.html" class="btn btn-primary btn-large">
+                    Start Free Trial
+                    <span class="btn-arrow">→</span>
+                </a>
+                <p class="cta-note">No credit card required • 14-day free trial</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer" data-scroll-section>
+        <div class="footer-content" data-scroll data-scroll-speed="0.3" data-scroll-class="is-inview">
+            <div class="footer-section">
+                <div class="brand">
+                    <div class="mark" aria-hidden="true">
+                        <img class="brand-logo" src="logo.png" alt="" width="32" height="32" decoding="async">
+                    </div>
+                    <div>
+                        <div class="brand-title">TalentWay</div>
+                    </div>
+                </div>
+                <p class="footer-desc">
+                    Modern job portal for efficient hiring, candidate tracking, and team collaboration.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">Product</h4>
+                <ul class="footer-links">
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#demo">Demo</a></li>
+                    <li><a href="#integrations">Integrations</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">Company</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#blog">Blog</a></li>
+                    <li><a href="#careers">Careers</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h4 class="footer-title">Legal</h4>
+                <ul class="footer-links">
+                    <li><a href="#privacy">Privacy</a></li>
+                    <li><a href="#terms">Terms</a></li>
+                    <li><a href="#security">Security</a></li>
+                    <li><a href="#compliance">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2026 TalentWay. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Locomotive Scroll
+        let locoScroll;
+        const isMobile = window.innerWidth <= 968;
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const scrollContainer = document.querySelector('[data-scroll-container]');
+            
+            // Initialize Locomotive Scroll
+            locoScroll = new LocomotiveScroll({
+                el: scrollContainer,
+                smooth: !isMobile,
+                lerp: 0.08,
+                multiplier: 1,
+                reloadOnContextChange: true,
+                touchMultiplier: 2.5,
+                smartphone: {
+                    smooth: false,
+                    direction: 'vertical'
+                },
+                tablet: {
+                    smooth: false,
+                    direction: 'vertical',
+                    breakpoint: 1024
+                }
+            });
+
+            // Navbar scroll effect
+            const nav = document.getElementById('mainNav');
+            
+            if (!isMobile) {
+                locoScroll.on('scroll', (args) => {
+                    if (args.scroll.y > 100) {
+                        nav.classList.add('nav-scrolled');
+                    } else {
+                        nav.classList.remove('nav-scrolled');
+                    }
+                });
+            } else {
+                // Fallback scroll listener for mobile
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 100) {
+                        nav.classList.add('nav-scrolled');
+                    } else {
+                        nav.classList.remove('nav-scrolled');
+                    }
+                });
+            }
+
+            // Mobile menu toggle
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navLinks = document.getElementById('navLinks');
+            
+            mobileMenuToggle.addEventListener('click', function() {
+                const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                this.setAttribute('aria-expanded', !isExpanded);
+                this.classList.toggle('active');
+                navLinks.classList.toggle('mobile-open');
+                document.body.classList.toggle('menu-open');
+            });
+
+            // Close mobile menu when clicking a link
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                    mobileMenuToggle.classList.remove('active');
+                    navLinks.classList.remove('mobile-open');
+                    document.body.classList.remove('menu-open');
+                });
+            });
+
+            // Smooth scroll for anchor links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+                    
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        if (!isMobile && locoScroll) {
+                            locoScroll.scrollTo(target, {
+                                offset: -80,
+                                duration: 1200,
+                                easing: [0.25, 0.0, 0.35, 1.0]
+                            });
+                        } else {
+                            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                        }
+                    }
+                });
+            });
+
+            // Update scroll on window resize
+            let resizeTimeout;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(function() {
+                    if (locoScroll) {
+                        locoScroll.update();
+                    }
+                }, 250);
+            });
+
+            // Update scroll after all images load
+            window.addEventListener('load', function() {
+                if (locoScroll) {
+                    setTimeout(() => locoScroll.update(), 500);
+                }
+            });
+
+            // Intersection Observer for mobile scroll animations
+            if (isMobile) {
+                const observerOptions = {
+                    root: null,
+                    rootMargin: '0px',
+                    threshold: 0.15
+                };
+
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-inview');
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('[data-scroll]').forEach(el => {
+                    observer.observe(el);
+                });
+            }
+        });
+    </script>
+</body>
+</html>
